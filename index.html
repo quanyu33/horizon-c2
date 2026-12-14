@@ -399,7 +399,7 @@
         <div class="skew-tag brand-badge"><span>HORIZON 6 // C2 OFFLINE</span></div>
         <div>
           <div class="brand-title">C2 科一 3D 全考点视觉速记驾驶舱</div>
-          <div class="brand-sub">纯离线单文件版 · 8 大模块 95%+ 纯规则全覆盖 · 直接看答案</div>
+          <div class="brand-sub">纯离线单文件版 · 11 大考纲模块全量补齐 · 直接看答案</div>
         </div>
       </div>
 
@@ -413,7 +413,7 @@
       </div>
     </header>
 
-    <!-- 8 FULL MODULE TABS -->
+    <!-- 11 FULL SYLLABUS MODULE TABS -->
     <nav class="tab-nav">
       <button onclick="switchTab('cockpit')" id="tab-cockpit" class="skew-tag tab-btn"><span>🏎️ 01 限速 · 雨雾</span></button>
       <button onclick="switchTab('points')" id="tab-points" class="skew-tag tab-btn"><span>🚨 02 163扣分墙</span></button>
@@ -422,7 +422,10 @@
       <button onclick="switchTab('signs')" id="tab-signs" class="skew-tag tab-btn"><span>🎯 05 标志 · 仪表 · 秒杀词</span></button>
       <button onclick="switchTab('tech')" id="tab-tech" class="skew-tag tab-btn"><span>🤖 06 英文缩写 · 自动挡</span></button>
       <button onclick="switchTab('emergency')" id="tab-emergency" class="skew-tag tab-btn"><span>🆘 07 避险 · 禁超/掉/牵</span></button>
-      <button onclick="switchTab('law')" id="tab-law" class="skew-tag tab-btn"><span>👮 08 扣车扣证 · 急救 · 申领</span></button>
+      <button onclick="switchTab('law')" id="tab-law" class="skew-tag tab-btn"><span>👮 08 扣车扣证 · 急救</span></button>
+      <button onclick="switchTab('lines')" id="tab-lines" class="skew-tag tab-btn"><span>🛣️ 09 路面标线 · 信号灯</span></button>
+      <button onclick="switchTab('gesture')" id="tab-gesture" class="skew-tag tab-btn"><span>✋ 10 交警手势 · 高速细节</span></button>
+      <button onclick="switchTab('reg')" id="tab-reg" class="skew-tag tab-btn"><span>📄 11 登记 · 超期 · 安全细节</span></button>
     </nav>
 
     <!-- =================================================================== -->
@@ -808,6 +811,95 @@
       </div>
     </section>
 
+    <!-- =================================================================== -->
+    <!-- PANEL 09: ROAD MARKINGS & TRAFFIC SIGNALS                           -->
+    <!-- =================================================================== -->
+    <section id="panel-lines" class="section-stack hidden">
+      <div class="fh-panel">
+        <div class="panel-head">
+          <div>
+            <span class="kicker" style="color:#FFD60A;">ROAD MARKINGS // 路面标线 12 大高频秒杀</span>
+            <h2 class="panel-title">白同向、黄对向；虚可越、实不可越（点卡片划掉）</h2>
+          </div>
+        </div>
+        <div id="linesGrid" class="tilt-stage grid-3"></div>
+      </div>
+
+      <div class="fh-panel" style="border-left:4px solid #FF1E56;">
+        <div class="kicker" style="color:#FF5E84;margin-bottom:10px;">🚦 信号灯 & 铁路道口 & 鸣喇叭铁律</div>
+        <div class="grid-2">
+          <div class="info-row"><span>圆饼红灯 vs 箭头红灯右转（大坑！）</span><strong class="secret-val" style="color:#00F0A0;" onclick="revealSelf(this)">圆饼可右转(不碍他车) · 箭头严禁右转</strong></div>
+          <div class="info-row"><span>黄灯持续闪烁</span><strong class="secret-val" style="color:#FFD60A;" onclick="revealSelf(this)">警示灯：确认安全后谨慎通过</strong></div>
+          <div class="info-row"><span>铁路道口双红灯交替 / 单红灯亮</span><strong class="secret-val" style="color:#FF5E84;" onclick="revealSelf(this)">严禁通行！必须停车等待</strong></div>
+          <div class="info-row"><span>前方路口拥堵时遇到绿灯</span><strong class="secret-val" style="color:#00F0FF;" onclick="revealSelf(this)">不得驶入路口，在停止线外等</strong></div>
+          <div class="info-row"><span>遇行人/老人/儿童/牲畜/禁鸣区</span><strong class="secret-val" style="color:#FF9F0A;" onclick="revealSelf(this)">减速避让，绝不连续长鸣喇叭催促</strong></div>
+          <div class="info-row"><span>超车/盲区弯道需要提示时</span><strong class="secret-val" style="color:#00F0A0;" onclick="revealSelf(this)">白天可短鸣喇叭，夜间用远近光交替</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PANEL 10: 8 POLICE HAND GESTURES & EXPRESSWAY DETAILS               -->
+    <!-- =================================================================== -->
+    <section id="panel-gesture" class="section-stack hidden">
+      <div class="fh-panel">
+        <div class="panel-head">
+          <div>
+            <span class="kicker" style="color:#00F0FF;">POLICE GESTURES // 交警 8 种标准手势秒杀口诀</span>
+            <h2 class="panel-title">不死背动作！看「交警脸朝哪 + 哪只手在动」1 秒选对</h2>
+          </div>
+        </div>
+        <div id="gestureGrid" class="tilt-stage grid-2"></div>
+      </div>
+
+      <div class="fh-panel" style="border-left:4px solid #00F0FF;">
+        <div class="kicker" style="color:#00F0FF;margin-bottom:10px;">🛣️ 高速公路进出 / 匝道 / 避险高频细节</div>
+        <div class="grid-2">
+          <div class="info-row"><span>驶入高速 · 加速车道动作</span><strong class="secret-val" style="color:#00F0FF;" onclick="revealSelf(this)">打左灯，加速到 60km/h 以上再汇入</strong></div>
+          <div class="info-row"><span>驶离高速 · 提前变道距离</span><strong class="secret-val" style="color:#FFD60A;" onclick="revealSelf(this)">提前 500 米打右灯变右道入减速道</strong></div>
+          <div class="info-row"><span>匝道 / 加速道 / 减速道禁令</span><strong class="secret-val" style="color:#FF5E84;" onclick="revealSelf(this)">严禁超车、倒车、逆行、停车</strong></div>
+          <div class="info-row"><span>高速故障/事故车上人员去哪？</span><strong class="secret-val" style="color:#00F0A0;" onclick="revealSelf(this)">迅速撤到右侧路肩或护栏外！绝不坐车里</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PANEL 11: VEHICLE REGISTRATION, EXPIRED LICENSE & SAFETY DETAILS    -->
+    <!-- =================================================================== -->
+    <section id="panel-reg" class="section-stack hidden">
+      <div class="grid-2 tilt-stage">
+        <div class="tilt-card fh-panel" style="border-top:4px solid #00F0FF;" onmousemove="tiltMove(event,this)" onmouseleave="tiltReset(this)">
+          <div class="kicker" style="color:#00F0FF;margin-bottom:8px;">📄 机动车 5 大登记类型（高频纯文字坑）</div>
+          <div class="depth-pop" style="display:flex;flex-direction:column;gap:8px;font-size:13px;">
+            <div class="info-row"><span>变更登记（改颜色/换发动机/车架/性质）</span><strong class="secret-val" style="color:#00F0FF;" onclick="revealSelf(this)">变更后 10 日内</strong></div>
+            <div class="info-row"><span>不需变更登记（防撞装置/行李架/踏步件）</span><strong class="secret-val" style="color:#00F0A0;" onclick="revealSelf(this)">不影响安全识别免登记</strong></div>
+            <div class="info-row"><span>转移登记（二手车买卖过户）</span><strong class="secret-val" style="color:#FFD60A;" onclick="revealSelf(this)">交付之日起 30 日内</strong></div>
+            <div class="info-row"><span>注销登记（报废 / 灭失 / 退车）</span><strong class="secret-val" style="color:#FF5E84;" onclick="revealSelf(this)">申请注销登记</strong></div>
+          </div>
+        </div>
+
+        <div class="tilt-card fh-panel" style="border-top:4px solid #FF1E56;" onmousemove="tiltMove(event,this)" onmouseleave="tiltReset(this)">
+          <div class="kicker" style="color:#FF5E84;margin-bottom:8px;">⏳ 驾照超期未换证 3 档 & 满分加考（超大坑！）</div>
+          <div class="depth-pop" style="display:flex;flex-direction:column;gap:8px;font-size:13px;">
+            <div class="info-row"><span>过期 1 年以内</span><strong class="secret-val" style="color:#00F0A0;" onclick="revealSelf(this)">正常申请换证</strong></div>
+            <div class="info-row"><span>过期 1 ~ 3 年（注销可恢复）</span><strong class="secret-val" style="color:#FFD60A;" onclick="revealSelf(this)">重考【科目一】恢复</strong></div>
+            <div class="info-row"><span>过期 3 年以上</span><strong class="secret-val" style="color:#FF5E84;" onclick="revealSelf(this)">彻底注销，全部重考！</strong></div>
+            <div class="info-row"><span>1周期满12分 vs 2次满12分/满24分</span><strong class="secret-val" style="color:#FF9F0A;" onclick="revealSelf(this)">考科一 vs 考科一 + 科三</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fh-panel" style="border-left:4px solid #00F0A0;">
+        <div class="kicker" style="color:#00F0A0;margin-bottom:10px;">🛡️ 疲劳驾驶 · 头枕 · 儿童 · 盲区 · 异地通办</div>
+        <div class="grid-2">
+          <div class="info-row"><span>连续驾驶疲劳红线</span><strong class="mono secret-val" style="color:#FF5E84;" onclick="revealSelf(this)">超 4 小时必休 ≥ 20 分钟</strong></div>
+          <div class="info-row"><span>安全头枕中心对准位置（高频坑！）</span><strong class="secret-val" style="color:#00F0FF;" onclick="revealSelf(this)">后脑勺（与耳朵上沿平齐，非颈部）</strong></div>
+          <div class="info-row"><span>儿童安全座椅 / 副驾驶年龄限制</span><strong class="secret-val" style="color:#FFD60A;" onclick="revealSelf(this)">4岁以下用安全座椅 · 12岁以下禁坐副驾</strong></div>
+          <div class="info-row"><span>开门防“开门杀” / 异地办证</span><strong class="secret-val" style="color:#00F0A0;" onclick="revealSelf(this)">远离车门手开门 · 身份证全国一证通考</strong></div>
+        </div>
+      </div>
+    </section>
+
     <footer>
       纯离线单文件版 · 依据中国现行公开交规（《道交法》及《实施条例》、公安部 163/172 号令、《刑法》第 133 条）整理
     </footer>
@@ -875,9 +967,9 @@
     }
 
     // =========================================================================
-    // 4. TABS (8 FULL MODULES)
+    // 4. TABS (11 FULL SYLLABUS MODULES)
     // =========================================================================
-    const ALL_TABS = ['cockpit', 'points', 'lights', 'timeline', 'signs', 'tech', 'emergency', 'law'];
+    const ALL_TABS = ['cockpit', 'points', 'lights', 'timeline', 'signs', 'tech', 'emergency', 'law', 'lines', 'gesture', 'reg'];
     let activeTab = 'cockpit';
     function switchTab(id) {
       playTone(480, 0.06);
@@ -1384,6 +1476,62 @@
         </div>`).join('');
     }
 
+    // =========================================================================
+    // 12. PANEL 09: 12 ROAD MARKINGS
+    // =========================================================================
+    const LINES_ITEMS = [
+      { icon: '➖', scene: '白色虚线 vs 白色实线', ans: '同向车道：虚可越 · 实禁压', tip: '白线分同向；实线压线记 1 分', c: '#00F0FF' },
+      { icon: '🟡', scene: '单黄实线 / 双黄实线', ans: '对向车道：严禁跨越/超车/掉头', tip: '黄线分对向，实线就像一堵墙', c: '#FFD60A' },
+      { icon: '🟨', scene: '黄色虚实线', ans: '虚线一侧可越 · 实线一侧禁越', tip: '哪边是虚线，哪边可以掉头/超车', c: '#FF9F0A' },
+      { icon: '🔷', scene: '路面白色菱形图案', ans: '人行横道预告标线', tip: '🔥 超高频！提醒前方就是斑马线，减速', c: '#00F0A0' },
+      { icon: '🔺', scene: '白色 V 形 / 斜纹网格区', ans: '导流线（严禁压线或停车！）', tip: '🔥 大坑！绝对不能在导流线上停车或压过', c: '#FF1E56' },
+      { icon: '🟨', scene: '黄色斜线填充网状线', ans: '禁止停车网状线（可通行）', tip: '拥堵时绝不能停在黄网状线里', c: '#FFD60A' },
+      { icon: '🦈', scene: '车道内侧白色锯齿短斜线', ans: '可变导向车道线', tip: '看上方指示牌决定直行还是左转，不能乱变道', c: '#00F0FF' },
+      { icon: '🌊', scene: '双黄虚线（中心）', ans: '潮汐车道线', tip: '随早晚高峰动态改变行驶方向', c: '#A855F7' },
+      { icon: '📏', scene: '白色粗实线配数字 0m/50m/100m', ans: '高速车距确认标线', tip: '用来目测与前车是否保持安全车距', c: '#00F0A0' },
+      { icon: '〰️', scene: '车道边白色/黄色折线或凸起块', ans: '车行道纵向/横向减速标线', tip: '视觉变窄/震动，提醒减速慢行', c: '#FF9F0A' },
+      { icon: '🟨', scene: '路缘石黄色实线 vs 黄色虚线', ans: '实线禁一切停车 · 虚线禁长停(可临停)', tip: '🔥 超高频对比！虚线允许即停即走上下客', c: '#FF5E84' },
+      { icon: '↩️', scene: '伸入路口内的白色虚线框', ans: '左转弯待转区', tip: '直行绿灯时可提前驶入待转，直行红灯禁入', c: '#00F0FF' }
+    ];
+    function renderLinesModule() {
+      document.getElementById('linesGrid').innerHTML = LINES_ITEMS.map(it => `
+        <div onclick="playTone(580,0.07);this.classList.toggle('got-it')" onmousemove="tiltMove(event,this)" onmouseleave="tiltReset(this)"
+          class="tilt-card fh-panel" style="cursor:pointer;border-left:4px solid ${it.c};box-shadow:0 14px 28px rgba(0,0,0,0.55),0 6px 18px -10px ${it.c}55;">
+          <div class="depth-pop" style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:20px;">${it.icon}</span>
+            <span style="font-size:13px;font-weight:800;color:#fff;">${it.scene}</span>
+          </div>
+          <div class="depth-pop secret-val" onclick="event.stopPropagation();revealSelf(this)" style="font-size:15px;font-weight:900;color:${it.c};margin:8px 0 4px;">→ ${it.ans}</div>
+          <div class="depth-pop" style="font-size:12px;color:#94A3B8;">${it.tip}</div>
+        </div>`).join('');
+    }
+
+    // =========================================================================
+    // 13. PANEL 10: 8 POLICE HAND GESTURES
+    // =========================================================================
+    const GESTURE_ITEMS = [
+      { icon: '✋', scene: '左手高举过头顶，掌心向前', ans: '停止信号', tip: '口诀：举高高，停一停！', c: '#FF1E56' },
+      { icon: '🙌', scene: '双臂平伸，右臂曲肘摆动（交警侧身）', ans: '直行信号', tip: '口诀：平伸手臂让你直着走', c: '#00F0A0' },
+      { icon: '⬅️', scene: '右手向前平伸，左手在下方摆动', ans: '左转弯信号', tip: '口诀：交警脸看左边，左手下面摆 = 左转', c: '#00F0FF' },
+      { icon: '↙️', scene: '左手斜向下反复上下压动（45度）', ans: '左转弯待转信号', tip: '口诀：单左手斜下压 = 左转待转', c: '#A855F7' },
+      { icon: '➡️', scene: '左手向前平伸，右手在下方摆动', ans: '右转弯信号', tip: '口诀：交警脸看右边，右手下面摆 = 右转', c: '#FFD60A' },
+      { icon: '🔀', scene: '右手向前平伸，向左水平摆动', ans: '变道信号', tip: '口诀：右手平伸往左挥 = 往左变道', c: '#FF9F0A' },
+      { icon: '⬇️', scene: '右手平伸，掌心向下上下按压', ans: '减速慢行信号', tip: '口诀：右手往下压，慢点开！', c: '#FFD60A' },
+      { icon: '🅿️', scene: '左手高举过头顶 + 右手在下方摆动', ans: '示意车辆靠边停车', tip: '🔥 口诀：像“停止”但多了右手在下面摆 = 靠边停！', c: '#FF5E84' }
+    ];
+    function renderGestureModule() {
+      document.getElementById('gestureGrid').innerHTML = GESTURE_ITEMS.map(it => `
+        <div onclick="playTone(580,0.07);this.classList.toggle('got-it')" onmousemove="tiltMove(event,this)" onmouseleave="tiltReset(this)"
+          class="tilt-card fh-panel" style="cursor:pointer;border-left:4px solid ${it.c};box-shadow:0 14px 28px rgba(0,0,0,0.55),0 6px 18px -10px ${it.c}55;">
+          <div class="depth-pop" style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">${it.icon}</span>
+            <span style="font-size:13px;font-weight:800;color:#E2E8F0;">${it.scene}</span>
+          </div>
+          <div class="depth-pop secret-val" onclick="event.stopPropagation();revealSelf(this)" style="font-size:16px;font-weight:900;color:${it.c};margin:8px 0 4px;">→ ${it.ans}</div>
+          <div class="depth-pop" style="font-size:12px;color:#CBD5E1;">${it.tip}</div>
+        </div>`).join('');
+    }
+
     // Boot
     switchTab('cockpit');
     setFogLevel(0);
@@ -1394,6 +1542,8 @@
     renderTechModule();
     renderEmergencyModule();
     renderAidModule();
+    renderLinesModule();
+    renderGestureModule();
     resizeCanvases();
     requestAnimationFrame(loop);
   </script>
