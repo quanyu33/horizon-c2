@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HORIZON 6 // C2 3D 全考点视觉速记驾驶舱（纯离线版）</title>
+  <style>
+    /* =========================================================================
+       100% OFFLINE STANDALONE CSS — ZERO EXTERNAL DEPENDENCIES
+       Forza Horizon 6 Tokyo Night Festival / 3D Carbon HUD Aesthetic
+       ========================================================================= */
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      background-color: #05060A;
+      color: #F4F6FA;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Segoe UI", "Microsoft YaHei", sans-serif;
+      line-height: 1.45;
+      overflow-x: hidden;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      background-image:
+        radial-gradient(ellipse 85% 45% at 85% -5%, rgba(255, 30, 86, 0.28), transparent 58%),
+        radial-gradient(ellipse 70% 45% at 10% 105%, rgba(0, 240, 255, 0.2), transparent 58%),
+        radial-gradient(ellipse 50% 35% at 50% 45%, rgba(168, 85, 247, 0.08), transparent 60%),
+        repeating-linear-gradient(-45deg, rgba(255,255,255,0.014) 0 2px, transparent 2px 10px);
+    }
+
+    .app-wrap {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 16px 12px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    @media (min-width: 640px) {
+      .app-wrap { padding: 24px 24px 36px; gap: 20px; }
+    }
+
+    .hidden { display: none !important; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    /* Skewed Horizon Tags & Buttons */
+    .skew-tag {
+      transform: skewX(-12deg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .skew-tag > * { transform: skewX(12deg); }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      outline: none;
+      transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+    }
+    button:active { transform: scale(0.97); }
+    button.skew-tag:active { transform: skewX(-12deg) scale(0.97); }
+
+    /* Header */
+    .top-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .brand-row { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      background: linear-gradient(90deg, #FF1E56, #FF4B7D);
+      padding: 6px 14px;
+      box-shadow: 0 0 28px rgba(255,30,86,0.58);
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: 0.05em;
+      font-size: 14px;
+      color: #fff;
+    }
+    .brand-title { font-size: 15px; font-weight: 800; color: #fff; }
+    .brand-sub { font-size: 12px; color: #94A3B8; margin-top: 2px; }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .btn-mask {
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 900;
+      border: 1px solid rgba(255, 214, 10, 0.6);
+      background: rgba(255, 214, 10, 0.12);
+      color: #FFD60A;
+    }
+    .btn-mask.active {
+      border-color: #00F0FF;
+      background: #00F0FF;
+      color: #000;
+    }
+    .btn-sound {
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.05);
+      color: #E2E8F0;
+    }
+
+    /* 5 Module Tabs — Flex Wrap so all 5 are always visible */
+    .tab-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab-btn {
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 900;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.05);
+      color: #CBD5E1;
+    }
+    @media (min-width: 640px) { .tab-btn { font-size: 13px; padding: 8px 14px; } }
+    .tab-btn:hover { background: rgba(255,255,255,0.1); color: #fff; }
+    .tab-btn.active {
+      background: #fff;
+      color: #000;
+      border-color: #fff;
+      box-shadow: 0 0 22px rgba(255,255,255,0.28);
+    }
+
+    /* Glassmorphic Cockpit Panels */
+    .fh-panel {
+      background: linear-gradient(155deg, rgba(22, 26, 39, 0.9) 0%, rgba(10, 12, 19, 0.97) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow:
+        0 24px 54px rgba(0, 0, 0, 0.7),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        inset 0 -1px 0 rgba(0, 240, 255, 0.08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    @media (min-width: 640px) { .fh-panel { padding: 20px; } }
+
+    .section-stack { display: flex; flex-direction: column; gap: 18px; }
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .kicker {
+      display: block;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .panel-title { font-size: 16px; font-weight: 900; color: #fff; }
+    @media (min-width: 640px) { .panel-title { font-size: 18px; } }
+
+    .btn-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .pill-btn {
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 900;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.05);
+      color: #CBD5E1;
+    }
+    .pill-btn.active-cyan {
+      border-color: #00F0FF;
+      background: #00F0FF;
+      color: #000;
+      box-shadow: 0 0 16px rgba(0,240,255,0.45);
+    }
+    .pill-btn.active-red {
+      border-color: #FF1E56;
+      background: #FF1E56;
+      color: #fff;
+      box-shadow: 0 0 16px rgba(255,30,86,0.45);
+    }
+
+    /* 3D Canvas Viewport */
+    .canvas-box {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.15);
+      height: 256px;
+      background: #060913;
+      box-shadow: inset 0 0 50px rgba(0,0,0,0.85);
+    }
+    @media (min-width: 640px) { .canvas-box { height: 286px; } }
+    .canvas-box.track-h { height: 224px; }
+    @media (min-width: 640px) { .canvas-box.track-h { height: 252px; } }
+    .canvas-box canvas { width: 100%; height: 100%; display: block; }
+
+    .hud-scanline {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px, transparent 3px,
+        rgba(0, 240, 255, 0.025) 3px, rgba(0, 240, 255, 0.025) 4px
+      );
+    }
+
+    .hud-top {
+      position: absolute;
+      top: 12px; left: 12px; right: 12px;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .hud-code-box {
+      background: rgba(0,0,0,0.78);
+      border: 1px solid rgba(255,214,10,0.72);
+      padding: 4px 12px;
+      box-shadow: 0 0 18px rgba(255,214,10,0.35);
+    }
+    .hud-code-val { font-size: 22px; font-weight: 900; color: #FFD60A; cursor: pointer; }
+    .hud-vis-label { font-size: 13px; font-weight: 900; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,0.9); }
+
+    .hazard-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,0,0,0.72);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 999px;
+      padding: 5px 12px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .blink-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: #FF9F0A;
+      opacity: 0.2;
+    }
+    @keyframes hazardBlink {
+      0%, 48% { opacity: 1; box-shadow: 0 0 20px #FF9F0A, 0 0 38px rgba(255,159,10,0.8); }
+      50%, 100% { opacity: 0.15; box-shadow: none; }
+    }
+    .hazard-on { animation: hazardBlink 0.7s infinite; }
+
+    .hud-bottom-grid {
+      position: absolute;
+      bottom: 12px; left: 12px; right: 12px;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+    .hud-readout {
+      border-radius: 12px;
+      background: rgba(0,0,0,0.74);
+      padding: 8px 12px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .hud-readout-lbl { font-size: 12px; color: #CBD5E1; font-weight: 700; }
+    .hud-readout-val { font-size: 24px; font-weight: 900; margin-top: 2px; cursor: pointer; }
+    @media (min-width: 640px) { .hud-readout-val { font-size: 28px; } }
+
+    .track-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px;
+    }
+
+    /* Responsive Grids */
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .grid-timeline { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .grid-timeline { grid-template-columns: repeat(5, 1fr); }
+    }
+    @media (min-width: 900px) {
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .col-span-full-mobile { grid-column: span 2; }
+    @media (min-width: 640px) { .col-span-full-mobile { grid-column: span 1; } }
+
+    .strip-box {
+      border-radius: 12px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    /* 3D Interactive Metallic Car-Paint Cards */
+    .tilt-stage { perspective: 950px; }
+    .tilt-card {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease, opacity 0.2s ease;
+      overflow: hidden;
+      will-change: transform;
+    }
+    .tilt-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle 220px at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,0.18), transparent 68%);
+      opacity: 0;
+      transition: opacity 0.22s ease;
+      z-index: 2;
+    }
+    .tilt-card:hover::before { opacity: 1; }
+    .tilt-card.got-it { opacity: 0.38; filter: saturate(0.45); }
+    .depth-pop { transform: translateZ(16px); }
+
+    /* Blur mask for optional self-check */
+    .mask-active .secret-val { filter: blur(11px); user-select: none; }
+    .mask-active .secret-val.revealed { filter: blur(0px) !important; }
+    .secret-val { transition: filter 0.2s ease; cursor: pointer; }
+
+    /* Score Bucket Buttons */
+    .score-btn {
+      border-radius: 12px;
+      padding: 10px 4px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.05);
+      opacity: 0.72;
+    }
+    .score-btn:hover { opacity: 1; }
+    .score-btn.active { opacity: 1; transform: scale(1.04); }
+
+    /* Row Items inside Info Cards */
+    .info-row {
+      border-radius: 10px;
+      background: rgba(255,255,255,0.05);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .chip-green {
+      padding: 5px 10px; border-radius: 8px;
+      background: rgba(0,240,160,0.15); border: 1px solid rgba(0,240,160,0.42);
+      font-size: 12px; font-weight: 900; color: #00F0A0;
+    }
+    .chip-red {
+      padding: 5px 10px; border-radius: 8px;
+      background: rgba(255,30,86,0.15); border: 1px solid rgba(255,30,86,0.45);
+      font-size: 12px; font-weight: 900; color: #FF5E84;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: #64748B;
+      padding-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrap">
+
+    <!-- TOP FESTIVAL HUD HEADER -->
+    <header class="top-header">
+      <div class="brand-row">
+        <div class="skew-tag brand-badge"><span>HORIZON 6 // C2 OFFLINE</span></div>
+        <div>
+          <div class="brand-title">C2 科一 3D 全考点视觉速记驾驶舱</div>
+          <div class="brand-sub">纯离线单文件版 · 5 大模块全覆盖 · 直接看答案</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="btnMask" onclick="toggleMaskMode()" class="skew-tag btn-mask">
+          <span id="maskLabel">👁️ 当前：直接看答案</span>
+        </button>
+        <button id="btnSound" onclick="toggleSound()" class="skew-tag btn-sound">
+          <span id="soundLabel">🔊 音效</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 5 MODULE TABS -->
+    <nav class="tab-nav">
+      <button onclick="switchTab('cockpit')" id="tab-cockpit" class="skew-tag tab-btn"><span>🏎️ 01 限速 · 雨雾</span></button>
+      <button onclick="switchTab('points')" id="tab-points" class="skew-tag tab-btn"><span>🚨 02 163扣分墙</span></button>
+      <button onclick="switchTab('lights')" id="tab-lights" class="skew-tag tab-btn"><span>💡 03 灯光 · 让行</span></button>
+      <button onclick="switchTab('timeline')" id="tab-timeline" class="skew-tag tab-btn"><span>⚡ 04 年限 · 罚款 · 刑期</span></button>
+      <button onclick="switchTab('signs')" id="tab-signs" class="skew-tag tab-btn"><span>🎯 05 标志 · 仪表 · 秒杀词</span></button>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- PANEL 01: 3D COCKPIT — FOG WINDSHIELD & 3D TRACK SPEED              -->
+    <!-- =================================================================== -->
+    <section id="panel-cockpit" class="section-stack">
+      <div class="fh-panel">
+        <div class="panel-head">
+          <div>
+            <span class="kicker" style="color:#00F0FF;">3D FPV COCKPIT // 东京湾岸夜跑 · 雨雾能见度</span>
+            <h2 class="panel-title">切换能见度，直接看 3D 挡风玻璃上的答案</h2>
+          </div>
+          <div class="btn-group">
+            <button onclick="setFogLevel(0)" id="fogBtn-0" class="skew-tag pill-btn"><span>&lt;200m · 261</span></button>
+            <button onclick="setFogLevel(1)" id="fogBtn-1" class="skew-tag pill-btn"><span>&lt;100m · 145</span></button>
+            <button onclick="setFogLevel(2)" id="fogBtn-2" class="skew-tag pill-btn"><span>&lt;50m · 520</span></button>
+          </div>
+        </div>
+
+        <div class="canvas-box">
+          <canvas id="fogCanvas"></canvas>
+          <div class="hud-scanline"></div>
+
+          <div class="hud-top">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="skew-tag hud-code-box">
+                <span class="mono hud-code-val secret-val" onclick="revealSelf(this)" id="fogCode">261</span>
+              </span>
+              <span class="hud-vis-label" id="fogVisLabel">能见度 &lt; 200 米</span>
+            </div>
+
+            <div class="hazard-pill">
+              <span id="blinkL" class="blink-dot"></span>
+              <span id="hazardText" class="secret-val" style="font-size:12px;font-weight:900;color:#E2E8F0;" onclick="revealSelf(this)">雾灯+近光+示廓+前后位</span>
+              <span id="blinkR" class="blink-dot"></span>
+            </div>
+          </div>
+
+          <div class="hud-bottom-grid">
+            <div class="hud-readout" style="border:1px solid rgba(0,240,255,0.55);box-shadow:0 0 22px rgba(0,240,255,0.2);">
+              <div class="hud-readout-lbl">最高车速 (KM/H)</div>
+              <div class="mono hud-readout-val secret-val" style="color:#00F0FF;" onclick="revealSelf(this)" id="fogSpeed">≤ 60</div>
+            </div>
+            <div class="hud-readout" style="border:1px solid rgba(255,30,86,0.6);box-shadow:0 0 22px rgba(255,30,86,0.25);">
+              <div class="hud-readout-lbl" id="fogRightLabel">最小车距</div>
+              <div class="mono hud-readout-val secret-val" style="color:#FF5E84;" onclick="revealSelf(this)" id="fogDist">≥ 100米</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fh-panel">
+        <div class="panel-head">
+          <div>
+            <span class="kicker" style="color:#FF5E84;">3D TRACK PROJECTION // 赛道限速立体投影</span>
+            <h2 class="panel-title">切换路况，直接在 3D 飞驰沥青赛道上看限速喷涂</h2>
+          </div>
+          <div class="btn-group">
+            <button onclick="setTrackMode('noline')" id="trk-noline" class="skew-tag pill-btn"><span>无中线(城3公4)</span></button>
+            <button onclick="setTrackMode('oneline')" id="trk-oneline" class="skew-tag pill-btn"><span>单车道(城5公7)</span></button>
+            <button onclick="setTrackMode('exp2')" id="trk-exp2" class="skew-tag pill-btn"><span>高速2车道</span></button>
+            <button onclick="setTrackMode('exp3')" id="trk-exp3" class="skew-tag pill-btn"><span>高速3车道</span></button>
+            <button onclick="setTrackMode('special')" id="trk-special" class="skew-tag pill-btn"><span>山道特殊路</span></button>
+          </div>
+        </div>
+
+        <div class="canvas-box track-h">
+          <canvas id="trackCanvas"></canvas>
+          <div class="hud-scanline"></div>
+          <div id="trackOverlay" class="track-overlay"></div>
+        </div>
+
+        <div class="grid-2" style="margin-top:12px;">
+          <div class="strip-box">
+            <span style="font-weight:700;color:#CBD5E1;">⚡ 高速正常车距</span>
+            <span class="secret-val" style="font-weight:900;color:#FFD60A;" onclick="revealSelf(this)">&gt;100保100m · ≤100保50m</span>
+          </div>
+          <div class="strip-box">
+            <span style="font-weight:700;color:#CBD5E1;">⚡ 进出高速 & 错过出口</span>
+            <span class="secret-val" style="font-weight:900;color:#00F0FF;" onclick="revealSelf(this)">进左灯 · 出右灯 · 绝不倒车去下口</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PANEL 02: 163 POINTS 3D METALLIC NEON WALL                          -->
+    <!-- =================================================================== -->
+    <section id="panel-points" class="section-stack hidden">
+      <div class="fh-panel">
+        <div class="panel-head">
+          <div>
+            <span class="kicker" style="color:#FF5E84;">163号令 // 3D 金属漆面扣分墙（C2 完整高频版）</span>
+            <h2 class="panel-title">按分值打包记忆 · 点卡片打勾「已记住」划掉</h2>
+          </div>
+          <span class="mono" style="font-size:12px;font-weight:800;color:#00F0A0;" id="pointsMasteredText">已记住 0 / 20</span>
+        </div>
+        <div class="grid-5" id="scoreBuckets"></div>
+      </div>
+      <div id="pointsGrid" class="tilt-stage grid-3"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PANEL 03: LIGHTS & RIGHT-OF-WAY 3D CARDS                            -->
+    <!-- =================================================================== -->
+    <section id="panel-lights" class="section-stack hidden">
+      <div class="fh-panel">
+        <div class="panel-head">
+          <div>
+            <span class="kicker" style="color:#00F0FF;">HEADLIGHT MATRIX // 灯光使用 3D 速记卡</span>
+            <h2 class="panel-title">7 个必考灯光场景，直接记亮什么灯（点卡片划掉）</h2>
+          </div>
+        </div>
+        <div id="lightsGrid" class="tilt-stage grid-3"></div>
+      </div>
+
+      <div class="fh-panel">
+        <div class="panel-head">
+          <div>
+            <span class="kicker" style="color:#FFD60A;">RIGHT OF WAY // 路口与山路让行 6 大铁律</span>
+            <h2 class="panel-title">谁让谁？记住这 6 句直接秒杀所有路口图题</h2>
+          </div>
+        </div>
+        <div id="yieldGrid" class="tilt-stage grid-3"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PANEL 04: NUMBERS, PENALTIES, FINES, JAIL & PARKING                 -->
+    <!-- =================================================================== -->
+    <section id="panel-timeline" class="section-stack hidden">
+      <div class="fh-panel">
+        <div class="panel-head">
+          <div>
+            <span class="kicker" style="color:#FFD60A;">3D PENALTY TIMELINE // 禁驾年限神口诀</span>
+            <h2 class="panel-title" style="font-style:italic;">假一 · 吊二 · 撤三 · 醉五 · 逃终生</h2>
+          </div>
+        </div>
+        <div class="tilt-stage grid-timeline" id="timelineCards"></div>
+      </div>
+
+      <div class="grid-2 tilt-stage">
+        <div class="tilt-card fh-panel" style="border-left:4px solid #FF1E56;" onmousemove="tiltMove(event,this)" onmouseleave="tiltReset(this)">
+          <div class="kicker" style="color:#FF5E84;margin-bottom:10px;">⚖️ 交通肇事刑期（3 / 3–7 / 7+）& 危险驾驶罪</div>
+          <div class="depth-pop" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="info-row"><span>肇事致重伤/死亡</span><strong class="mono secret-val" style="color:#FFD60A;" onclick="revealSelf(this)">3 年以下</strong></div>
+            <div class="info-row"><span>肇事后逃逸 / 情节恶劣</span><strong class="mono secret-val" style="color:#FF9F0A;" onclick="revealSelf(this)">3 ~ 7 年</strong></div>
+            <div class="info-row"><span>因逃逸致人死亡</span><strong class="mono secret-val" style="color:#FF5E84;" onclick="revealSelf(this)">7 年以上</strong></div>
+            <div class="info-row" style="background:rgba(255,30,86,0.16);border:1px solid rgba(255,30,86,0.4);"><strong>🔥 醉驾 / 飙车（危险驾驶罪）</strong><strong class="mono secret-val" style="color:#FF5E84;" onclick="revealSelf(this)">拘役 + 罚金</strong></div>
+          </div>
+        </div>
+
+        <div class="tilt-card fh-panel" style="border-left:4px solid #00F0FF;" onmousemove="tiltMove(event,this)" onmouseleave="tiltReset(this)">
+          <div class="kicker" style="color:#00F0FF;margin-bottom:10px;">🅿️ 禁止停车距离（口5站3）& 故障警示牌</div>
+          <div class="depth-pop" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="info-row" style="background:rgba(0,240,255,0.12);border:1px solid rgba(0,240,255,0.35);"><strong>口 5：路口/弯/桥/坡/隧/道口</strong><strong class="mono secret-val" style="color:#00F0FF;" onclick="revealSelf(this)">50 米内禁停</strong></div>
+            <div class="info-row" style="background:rgba(0,240,255,0.12);border:1px solid rgba(0,240,255,0.35);"><strong>站 3：公交/加油/急救/消防栓</strong><strong class="mono secret-val" style="color:#00F0FF;" onclick="revealSelf(this)">30 米内禁停</strong></div>
+            <div class="info-row"><span>普通道路 · 故障三角牌</span><strong class="mono secret-val" style="color:#FFD60A;" onclick="revealSelf(this)">车后 50–100 米</strong></div>
+            <div class="info-row"><span>高速公路 · 故障三角牌</span><strong class="mono secret-val" style="color:#FF5E84;" onclick="revealSelf(this)">车后 150 米以外</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2 tilt-stage">
+        <div class="tilt-card fh-panel" style="border-left:4px solid #00F0A0;" onmousemove="tiltMove(event,this)" onmouseleave="tiltReset(this)">
+          <div class="kicker" style="color:#00F0A0;margin-bottom:10px;">🪪 驾照有效期 · 实习期 · 学法减分</div>
+          <div class="depth-pop" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="info-row"><span>有效期阶梯（无满12分）</span><strong class="mono secret-val" style="color:#00F0A0;" onclick="revealSelf(this)">6年 → 10年 → 长期</strong></div>
+            <div class="info-row"><span>期满换证 / 信息变更换证</span><strong class="mono secret-val" style="color:#FFD60A;" onclick="revealSelf(this)">前90日 / 30日内</strong></div>
+            <div class="info-row"><span>实习期 / 上高速老司机陪同</span><strong class="mono secret-val" style="color:#00F0FF;" onclick="revealSelf(this)">12个月 / 驾龄3年+</strong></div>
+            <div class="info-row"><span>满分学习 / 学法减分上限</span><strong class="mono secret-val" style="color:#fff;" onclick="revealSelf(this)">7日 / 最高减6分</strong></div>
+          </div>
+        </div>
+
+        <div class="tilt-card fh-panel" style="border-left:4px solid #FFD60A;" onmousemove="tiltMove(event,this)" onmouseleave="tiltReset(this)">
+          <div class="kicker" style="color:#FFD60A;margin-bottom:10px;">💰 科一高频罚款速记档位</div>
+          <div class="depth-pop" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="info-row"><span>无证/假牌/拼装报废/超速50%</span><strong class="mono secret-val" style="color:#FF5E84;" onclick="revealSelf(this)">200–2000元(+15日拘)</strong></div>
+            <div class="info-row"><span>首次饮酒驾驶</span><strong class="mono secret-val" style="color:#FF9F0A;" onclick="revealSelf(this)">扣6个月 + 1000–2000元</strong></div>
+            <div class="info-row"><span>逾期不审验仍驾驶</span><strong class="mono secret-val" style="color:#FFD60A;" onclick="revealSelf(this)">200–500元</strong></div>
+            <div class="info-row"><span>实习期独上高速 / 补证用原证</span><strong class="mono secret-val" style="color:#00F0FF;" onclick="revealSelf(this)">20–200元</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PANEL 05: SIGNS COLOR/SHAPE + DASHBOARD LIGHTS + INSTANT KEYWORDS   -->
+    <!-- =================================================================== -->
+    <section id="panel-signs" class="section-stack hidden">
+      <div class="fh-panel">
+        <div class="panel-head">
+          <div>
+            <span class="kicker" style="color:#00F0FF;">SIGN DECODER // 交通标志 4 色秒破规律</span>
+            <h2 class="panel-title">不死背几百张图！看颜色 + 形状 1 秒猜中含义</h2>
+          </div>
+        </div>
+        <div class="tilt-stage grid-4">
+          <div onmousemove="tiltMove(event,this)" onmouseleave="tiltReset(this)" class="tilt-card" style="border-radius:14px;padding:16px;text-align:center;background:rgba(255,214,10,0.14);border:1px solid rgba(255,214,10,0.58);">
+            <div class="depth-pop" style="font-size:34px;">⚠️</div>
+            <div class="depth-pop" style="font-weight:900;color:#FFD60A;margin-top:6px;">黄底 · 三角形</div>
+            <div class="depth-pop secret-val" style="font-weight:900;color:#fff;margin:4px 0;" onclick="revealSelf(this)">警告标志</div>
+            <div class="depth-pop" style="font-size:12px;color:#CBD5E1;">提醒前方危险（急弯、学校、村庄、落石）</div>
+          </div>
+          <div onmousemove="tiltMove(event,this)" onmouseleave="tiltReset(this)" class="tilt-card" style="border-radius:14px;padding:16px;text-align:center;background:rgba(255,30,86,0.14);border:1px solid rgba(255,30,86,0.58);">
+            <div class="depth-pop" style="font-size:34px;">🚫</div>
+            <div class="depth-pop" style="font-weight:900;color:#FF5E84;margin-top:6px;">红圈 · 圆形/红杠</div>
+            <div class="depth-pop secret-val" style="font-weight:900;color:#fff;margin:4px 0;" onclick="revealSelf(this)">禁令标志</div>
+            <div class="depth-pop" style="font-size:12px;color:#CBD5E1;">禁止干某事（禁停、禁左、红圈=最高限速）</div>
+          </div>
+          <div onmousemove="tiltMove(event,this)" onmouseleave="tiltReset(this)" class="tilt-card" style="border-radius:14px;padding:16px;text-align:center;background:rgba(0,240,255,0.12);border:1px solid rgba(0,240,255,0.55);">
+            <div class="depth-pop" style="font-size:34px;">🔵</div>
+            <div class="depth-pop" style="font-weight:900;color:#00F0FF;margin-top:6px;">蓝底 · 圆形/方形</div>
+            <div class="depth-pop secret-val" style="font-weight:900;color:#fff;margin:4px 0;" onclick="revealSelf(this)">指示标志</div>
+            <div class="depth-pop" style="font-size:12px;color:#CBD5E1;">只能按箭头走（直行、蓝底数字=最低限速）</div>
+          </div>
+          <div onmousemove="tiltMove(event,this)" onmouseleave="tiltReset(this)" class="tilt-card" style="border-radius:14px;padding:16px;text-align:center;background:rgba(0,240,160,0.12);border:1px solid rgba(0,240,160,0.55);">
+            <div class="depth-pop" style="font-size:34px;">🛣️</div>
+            <div class="depth-pop" style="font-weight:900;color:#00F0A0;margin-top:6px;">绿底 · 方形</div>
+            <div class="depth-pop secret-val" style="font-weight:900;color:#fff;margin:4px 0;" onclick="revealSelf(this)">高速指路标志</div>
+            <div class="depth-pop" style="font-size:12px;color:#CBD5E1;">高速出口、服务区、收费站、车距确认</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fh-panel">
+        <div class="panel-head">
+          <div>
+            <span class="kicker" style="color:#FF5E84;">DASHBOARD LIGHTS // 仪表盘指示灯 3 色铁律</span>
+            <h2 class="panel-title">看灯的颜色直接判断严不严重</h2>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div style="border-radius:12px;padding:14px;background:rgba(255,30,86,0.15);border:1px solid rgba(255,30,86,0.5);">
+            <div style="font-weight:900;color:#FF5E84;margin-bottom:4px;">🔴 红灯 = 立刻停车！</div>
+            <div class="secret-val" style="font-size:13px;color:#E2E8F0;" onclick="revealSelf(this)">机油压力(油壶)、水温过高、刹车/手刹(!)、电瓶、安全带/车门未关</div>
+          </div>
+          <div style="border-radius:12px;padding:14px;background:rgba(255,214,10,0.12);border:1px solid rgba(255,214,10,0.45);">
+            <div style="font-weight:900;color:#FFD60A;margin-bottom:4px;">🟡 黄灯 = 警告/尽快检修</div>
+            <div class="secret-val" style="font-size:13px;color:#E2E8F0;" onclick="revealSelf(this)">发动机故障、ABS防抱死、胎压报警、油量不足、后雾灯</div>
+          </div>
+          <div style="border-radius:12px;padding:14px;background:rgba(0,240,255,0.12);border:1px solid rgba(0,240,255,0.45);">
+            <div style="font-weight:900;color:#00F0FF;margin-bottom:4px;">🟢 绿/蓝灯 = 正常工作</div>
+            <div class="secret-val" style="font-size:13px;color:#E2E8F0;" onclick="revealSelf(this)">绿=转向灯/近光/前雾灯；<strong style="color:#00F0FF;">蓝(射线平直)=远光灯</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2 tilt-stage">
+        <div onmousemove="tiltMove(event,this)" onmouseleave="tiltReset(this)" class="tilt-card fh-panel" style="border-top:4px solid #00F0A0;">
+          <div class="depth-pop" style="font-weight:900;font-size:15px;color:#00F0A0;">✅ 见到这些「温柔词」大概率直接选【对】</div>
+          <div class="chip-wrap depth-pop">
+            <span class="chip-green">减速慢行</span><span class="chip-green">停车让行</span><span class="chip-green">礼让行人</span>
+            <span class="chip-green">观察确认安全</span><span class="chip-green">依次排队</span><span class="chip-green">靠右行驶</span>
+            <span class="chip-green">轻踏制动 / 点刹</span><span class="chip-green">紧握方向盘(爆胎)</span>
+          </div>
+        </div>
+        <div onmousemove="tiltMove(event,this)" onmouseleave="tiltReset(this)" class="tilt-card fh-panel" style="border-top:4px solid #FF1E56;">
+          <div class="depth-pop" style="font-weight:900;font-size:15px;color:#FF5E84;">❌ 见到这些「暴躁词」大概率直接选【错】</div>
+          <div class="chip-wrap depth-pop">
+            <span class="chip-red">加速通过</span><span class="chip-red">迅速 / 立即</span><span class="chip-red">猛打方向盘</span>
+            <span class="chip-red">急踩刹车(爆胎/侧滑)</span><span class="chip-red">连续鸣喇叭催促</span><span class="chip-red">强行超车 / 穿插</span>
+            <span class="chip-red">空挡滑行</span><span class="chip-red">不用让行</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      纯离线单文件版 · 依据中国现行公开交规（《道交法》及《实施条例》、公安部 163/172 号令、《刑法》第 133 条）整理
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. WEB AUDIO SYNTH (ZERO EXTERNAL FILES)
+    // =========================================================================
+    let soundOn = true;
+    let audioCtx = null;
+    function playTone(freq = 540, dur = 0.08, type = 'triangle') {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.28, now + dur);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(now); osc.stop(now + dur + 0.01);
+      } catch (e) {}
+    }
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById('soundLabel').textContent = soundOn ? '🔊 音效' : '🔇 静音';
+      if (soundOn) playTone(660, 0.06);
+    }
+
+    // =========================================================================
+    // 2. 3D METALLIC TILT + SPECULAR GLARE
+    // =========================================================================
+    function tiltMove(e, el) {
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width;
+      const py = (e.clientY - r.top) / r.height;
+      el.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+      el.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+      el.style.transform = `rotateX(${((0.5 - py) * 14).toFixed(2)}deg) rotateY(${((px - 0.5) * 14).toFixed(2)}deg) translateY(-3px)`;
+    }
+    function tiltReset(el) { el.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px)'; }
+
+    // =========================================================================
+    // 3. MASK / SELF-CHECK MODE
+    // =========================================================================
+    let maskMode = false;
+    function toggleMaskMode() {
+      playTone(maskMode ? 520 : 720, 0.09);
+      maskMode = !maskMode;
+      document.body.classList.toggle('mask-active', maskMode);
+      document.querySelectorAll('.secret-val').forEach(el => el.classList.remove('revealed'));
+      const btn = document.getElementById('btnMask');
+      btn.classList.toggle('active', maskMode);
+      document.getElementById('maskLabel').textContent = maskMode ? '🙈 抽查中（点模糊处看答案）' : '👁️ 当前：直接看答案';
+    }
+    function revealSelf(el) {
+      if (!maskMode) return;
+      playTone(620, 0.07);
+      el.classList.toggle('revealed');
+    }
+
+    // =========================================================================
+    // 4. TABS
+    // =========================================================================
+    const ALL_TABS = ['cockpit', 'points', 'lights', 'timeline', 'signs'];
+    let activeTab = 'cockpit';
+    function switchTab(id) {
+      playTone(480, 0.06);
+      activeTab = id;
+      ALL_TABS.forEach(t => {
+        document.getElementById('panel-' + t).classList.toggle('hidden', t !== id);
+        document.getElementById('tab-' + t).classList.toggle('active', t === id);
+      });
+      if (id === 'cockpit') resizeCanvases();
+    }
+
+    // =========================================================================
+    // 5. 60FPS 3D CANVAS ENGINE
+    // =========================================================================
+    const FOG_LEVELS = [
+      { code: '261', vis: '能见度 < 200 米', speed: '≤ 60', rightLabel: '最小车距', dist: '≥ 100 米', lights: '雾灯+近光+示廓+前后位', hazard: false, fogDensity: 0.30, roadSpeed: 1.4, carAlpha: 0.92, rainCount: 45 },
+      { code: '145', vis: '能见度 < 100 米', speed: '≤ 40', rightLabel: '最小车距', dist: '≥ 50 米',  lights: '全套灯 + 必须开双闪！', hazard: true,  fogDensity: 0.56, roadSpeed: 0.9, carAlpha: 0.52, rainCount: 85 },
+      { code: '520', vis: '能见度 < 50 米',  speed: '≤ 20', rightLabel: '必须操作', dist: '尽快离高速', lights: '全套灯 + 双闪 + 离高速', hazard: true,  fogDensity: 0.80, roadSpeed: 0.45, carAlpha: 0.22, rainCount: 120 }
+    ];
+    let currentFogIdx = 0;
+    let currentTrackMode = 'noline';
+
+    function setFogLevel(idx) {
+      playTone(420 + idx * 140, 0.08);
+      currentFogIdx = idx;
+      const f = FOG_LEVELS[idx];
+      document.getElementById('fogCode').textContent = f.code;
+      document.getElementById('fogVisLabel').textContent = f.vis;
+      document.getElementById('fogSpeed').textContent = f.speed;
+      document.getElementById('fogRightLabel').textContent = f.rightLabel;
+      document.getElementById('fogDist').textContent = f.dist;
+      const hz = document.getElementById('hazardText');
+      hz.textContent = f.lights;
+      hz.style.color = f.hazard ? '#FFD60A' : '#E2E8F0';
+      document.getElementById('blinkL').classList.toggle('hazard-on', f.hazard);
+      document.getElementById('blinkR').classList.toggle('hazard-on', f.hazard);
+      [0,1,2].forEach(i => document.getElementById('fogBtn-'+i).className = 'skew-tag pill-btn' + (i === idx ? ' active-cyan' : ''));
+    }
+
+    function setTrackMode(mode) {
+      playTone(500, 0.07);
+      currentTrackMode = mode;
+      ['noline','oneline','exp2','exp3','special'].forEach(m => {
+        document.getElementById('trk-'+m).className = 'skew-tag pill-btn' + (m === mode ? ' active-red' : '');
+      });
+      const ov = document.getElementById('trackOverlay');
+      const card = (lbl, val, col, border) => `
+        <div style="border-radius:12px;background:rgba(0,0,0,0.74);border:1px solid ${border};padding:10px;text-align:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);">
+          <div style="font-size:12px;color:#CBD5E1;font-weight:700;">${lbl}</div>
+          <div class="mono secret-val" style="font-size:24px;font-weight:900;color:${col};margin-top:2px;" onclick="revealSelf(this)">${val}</div>
+        </div>`;
+
+      if (mode === 'noline') {
+        ov.innerHTML = `
+          <div><span class="skew-tag" style="background:rgba(0,0,0,0.72);border:1px solid rgba(255,255,255,0.2);padding:4px 10px;font-size:12px;font-weight:900;"><span>无道路中心线 · 口诀：城3公4</span></span></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:480px;margin:0 auto;width:100%;">
+            ${card('🏙️ 城市道路', '≤ 30', '#00F0FF', 'rgba(0,240,255,0.6)')}
+            ${card('🌲 普通公路', '≤ 40', '#FFD60A', 'rgba(255,214,10,0.6)')}
+          </div>`;
+      } else if (mode === 'oneline') {
+        ov.innerHTML = `
+          <div><span class="skew-tag" style="background:rgba(0,0,0,0.72);border:1px solid rgba(255,214,10,0.5);padding:4px 10px;font-size:12px;font-weight:900;color:#FFD60A;"><span>有中心线 · 同向仅1车道 · 口诀：城5公7</span></span></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:480px;margin:0 auto;width:100%;">
+            ${card('🏙️ 城市道路', '≤ 50', '#00F0FF', 'rgba(0,240,255,0.6)')}
+            ${card('🌲 普通公路', '≤ 70', '#FFD60A', 'rgba(255,214,10,0.6)')}
+          </div>`;
+      } else if (mode === 'exp2') {
+        ov.innerHTML = `
+          <div><span class="skew-tag" style="background:rgba(0,0,0,0.72);border:1px solid rgba(0,240,255,0.5);padding:4px 10px;font-size:12px;font-weight:900;color:#00F0FF;"><span>高速公路 · 同向 2 车道（左快右慢）</span></span></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:480px;margin:0 auto;width:100%;">
+            ${card('左侧快车道', '100~120', '#FFFFFF', 'rgba(0,240,255,0.7)')}
+            ${card('右侧行车道', '60~100', '#CBD5E1', 'rgba(255,255,255,0.28)')}
+          </div>`;
+      } else if (mode === 'exp3') {
+        ov.innerHTML = `
+          <div><span class="skew-tag" style="background:rgba(0,0,0,0.72);border:1px solid rgba(255,30,86,0.5);padding:4px 10px;font-size:12px;font-weight:900;color:#FF5E84;"><span>高速公路 · 同向 3 车道（110 / 90 / 60）</span></span></div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:560px;margin:0 auto;width:100%;">
+            ${card('最左道', '110~120', '#FF5E84', 'rgba(255,30,86,0.7)')}
+            ${card('中间道', '90~110', '#00F0FF', 'rgba(0,240,255,0.7)')}
+            ${card('最右道', '60~90', '#CBD5E1', 'rgba(255,255,255,0.28)')}
+          </div>`;
+      } else {
+        ov.innerHTML = `
+          <div><span class="skew-tag" style="background:rgba(255,30,86,0.88);padding:4px 10px;font-size:12px;font-weight:900;color:#fff;"><span>⚠️ 峠道山路 · 所有特殊危险路段</span></span></div>
+          <div style="border-radius:12px;background:rgba(0,0,0,0.78);border:1px solid rgba(255,30,86,0.65);padding:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:560px;margin:0 auto;width:100%;">
+            <div style="font-size:12px;font-weight:700;color:#E2E8F0;">急弯 · 窄路 · 窄桥 · 铁路道口 · 掉头 · 下陡坡 · 冰雪泥泞 · 牵引故障车 · 普路能见度&lt;50米</div>
+            <div class="skew-tag" style="background:#FF1E56;padding:6px 14px;flex-shrink:0;box-shadow:0 0 18px rgba(255,30,86,0.65);">
+              <span class="mono secret-val" style="font-size:22px;font-weight:900;color:#fff;" onclick="revealSelf(this)">≤ 30</span>
+            </div>
+          </div>`;
+      }
+    }
+
+    const fogCanvas = document.getElementById('fogCanvas');
+    const fogCtx = fogCanvas.getContext('2d');
+    const trackCanvas = document.getElementById('trackCanvas');
+    const trackCtx = trackCanvas.getContext('2d');
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const raindrops = Array.from({ length: 130 }, () => ({ x: Math.random(), y: Math.random(), len: 10 + Math.random()*18, spd: 0.015 + Math.random()*0.025 }));
+
+    function resizeCanvases() {
+      [fogCanvas, trackCanvas].forEach(c => {
+        const rect = c.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          c.width = Math.round(rect.width * dpr);
+          c.height = Math.round(rect.height * dpr);
+        }
+      });
+    }
+    window.addEventListener('resize', resizeCanvases);
+
+    let animTime = 0;
+    function drawFogCockpit() {
+      const w = fogCanvas.width, h = fogCanvas.height; if (!w || !h) return;
+      const ctx = fogCtx, f = FOG_LEVELS[currentFogIdx], horizonY = h * 0.44, cx = w * 0.5;
+
+      const sky = ctx.createLinearGradient(0, 0, 0, horizonY);
+      sky.addColorStop(0, '#050814'); sky.addColorStop(0.65, '#11182D'); sky.addColorStop(1, '#261833');
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, w, horizonY);
+
+      const glow = ctx.createRadialGradient(cx, horizonY, 10, cx, horizonY, w * 0.45);
+      glow.addColorStop(0, 'rgba(255, 30, 86, 0.32)'); glow.addColorStop(0.55, 'rgba(0, 240, 255, 0.12)'); glow.addColorStop(1, 'transparent');
+      ctx.fillStyle = glow; ctx.fillRect(0, 0, w, horizonY);
+
+      ctx.fillStyle = 'rgba(8, 10, 18, 0.85)';
+      [0.06,0.12,0.19,0.27,0.34,0.62,0.70,0.78,0.86,0.92].forEach((bx, i) => {
+        const bh = (22 + (i * 19 % 34)) * dpr;
+        ctx.fillRect(w * bx, horizonY - bh, w * 0.045, bh);
+      });
+
+      const ground = ctx.createLinearGradient(0, horizonY, 0, h);
+      ground.addColorStop(0, '#0D101B'); ground.addColorStop(1, '#05070C');
+      ctx.fillStyle = ground; ctx.fillRect(0, horizonY, w, h - horizonY);
+
+      const roadTopW = w * 0.08, roadBotW = w * 1.05;
+      ctx.beginPath();
+      ctx.moveTo(cx - roadTopW/2, horizonY); ctx.lineTo(cx + roadTopW/2, horizonY);
+      ctx.lineTo(cx + roadBotW/2, h); ctx.lineTo(cx - roadBotW/2, h);
+      ctx.closePath();
+      const roadGrad = ctx.createLinearGradient(0, horizonY, 0, h);
+      roadGrad.addColorStop(0, '#161B2B'); roadGrad.addColorStop(1, '#0C0F18');
+      ctx.fillStyle = roadGrad; ctx.fill();
+
+      const zOffset = (animTime * f.roadSpeed) % 1;
+      for (let i = 0; i < 14; i++) {
+        const z = (i + (1 - zOffset)) / 14, p = z * z;
+        const y = horizonY + p * (h - horizonY), halfW = (roadTopW/2) + p * ((roadBotW - roadTopW)/2);
+        const nz = Math.min(1, z + 0.04), np = nz * nz;
+        const ny = horizonY + np * (h - horizonY), nhw = (roadTopW/2) + np * ((roadBotW - roadTopW)/2);
+
+        ctx.strokeStyle = `rgba(0, 240, 255, ${0.18 + p * 0.5})`; ctx.lineWidth = Math.max(1, p * 3 * dpr);
+        ctx.beginPath(); ctx.moveTo(cx - halfW, y); ctx.lineTo(cx - nhw, ny); ctx.moveTo(cx + halfW, y); ctx.lineTo(cx + nhw, ny); ctx.stroke();
+
+        if (i % 2 === 0) {
+          ctx.strokeStyle = `rgba(255, 255, 255, ${0.15 + p * 0.6})`; ctx.lineWidth = Math.max(1, p * 3.5 * dpr);
+          ctx.beginPath(); ctx.moveTo(cx - halfW*0.33, y); ctx.lineTo(cx - nhw*0.33, ny); ctx.moveTo(cx + halfW*0.33, y); ctx.lineTo(cx + nhw*0.33, ny); ctx.stroke();
+        }
+        if (i % 3 === 0) {
+          const poleH = (12 + p * 85) * dpr;
+          ctx.strokeStyle = `rgba(140, 170, 220, ${0.12 + p * 0.35})`; ctx.lineWidth = Math.max(1, p * 2.5 * dpr);
+          ctx.beginPath(); ctx.moveTo(cx - halfW*1.04, y); ctx.lineTo(cx - halfW*1.04, y - poleH); ctx.moveTo(cx + halfW*1.04, y); ctx.lineTo(cx + halfW*1.04, y - poleH); ctx.stroke();
+          const lampR = (3 + p * 12) * dpr;
+          [cx - halfW*0.96, cx + halfW*0.96].forEach(lx => {
+            const lg = ctx.createRadialGradient(lx, y - poleH, 0, lx, y - poleH, lampR);
+            lg.addColorStop(0, `rgba(255, 214, 10, ${0.5 * (1 - f.fogDensity*0.5)})`); lg.addColorStop(1, 'transparent');
+            ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(lx, y - poleH, lampR, 0, Math.PI*2); ctx.fill();
+          });
+        }
+      }
+
+      const laserY = horizonY + 0.34 * (h - horizonY), laserHalfW = (roadTopW/2) + 0.34 * ((roadBotW - roadTopW)/2);
+      ctx.strokeStyle = f.hazard ? 'rgba(255, 30, 86, 0.7)' : 'rgba(0, 240, 255, 0.65)'; ctx.lineWidth = 2 * dpr;
+      ctx.beginPath(); ctx.moveTo(cx - laserHalfW*0.42, laserY); ctx.lineTo(cx + laserHalfW*0.42, laserY); ctx.stroke();
+
+      const carY = horizonY + 0.22 * (h - horizonY), carW = 46 * dpr, carH = 18 * dpr;
+      ctx.save(); ctx.globalAlpha = f.carAlpha;
+      ctx.fillStyle = '#0A0D16'; ctx.fillRect(cx - carW/2, carY - carH, carW, carH);
+      [cx - carW*0.34, cx + carW*0.34].forEach(tx => {
+        const tg = ctx.createRadialGradient(tx, carY - carH*0.45, 1, tx, carY - carH*0.45, 18 * dpr);
+        tg.addColorStop(0, '#FF1E56'); tg.addColorStop(0.4, 'rgba(255,30,86,0.45)'); tg.addColorStop(1, 'transparent');
+        ctx.fillStyle = tg; ctx.beginPath(); ctx.arc(tx, carY - carH*0.45, 18 * dpr, 0, Math.PI*2); ctx.fill();
+        const refGrad = ctx.createLinearGradient(0, carY, 0, carY + 38 * dpr);
+        refGrad.addColorStop(0, 'rgba(255,30,86,0.38)'); refGrad.addColorStop(1, 'transparent');
+        ctx.fillStyle = refGrad; ctx.fillRect(tx - 5 * dpr, carY, 10 * dpr, 38 * dpr);
+      });
+      ctx.restore();
+
+      const fogGrad = ctx.createRadialGradient(cx, horizonY + 10*dpr, 10, cx, horizonY + 20*dpr, w * 0.72);
+      fogGrad.addColorStop(0, `rgba(215,228,244,${f.fogDensity})`);
+      fogGrad.addColorStop(0.65, `rgba(170,190,215,${f.fogDensity*0.72})`);
+      fogGrad.addColorStop(1, `rgba(25,35,55,${f.fogDensity*0.35})`);
+      ctx.fillStyle = fogGrad; ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = `rgba(200,230,255,${0.18 + f.fogDensity*0.2})`; ctx.lineWidth = 1.1 * dpr; ctx.beginPath();
+      for (let i = 0; i < f.rainCount; i++) {
+        const r = raindrops[i];
+        r.y += r.spd * (1 + f.roadSpeed*0.5); r.x -= r.spd * 0.12;
+        if (r.y > 1) { r.y = -0.05; r.x = Math.random() * 1.1; }
+        ctx.moveTo(r.x * w, r.y * h); ctx.lineTo(r.x * w - 3 * dpr, r.y * h + r.len * dpr);
+      }
+      ctx.stroke();
+
+      if (f.hazard && Math.floor(animTime * 2.8) % 2 === 0) {
+        const ambL = ctx.createRadialGradient(0, h*0.5, 5, 0, h*0.5, w*0.25);
+        ambL.addColorStop(0, 'rgba(255,159,10,0.26)'); ambL.addColorStop(1, 'transparent');
+        ctx.fillStyle = ambL; ctx.fillRect(0, 0, w*0.3, h);
+        const ambR = ctx.createRadialGradient(w, h*0.5, 5, w, h*0.5, w*0.25);
+        ambR.addColorStop(0, 'rgba(255,159,10,0.26)'); ambR.addColorStop(1, 'transparent');
+        ctx.fillStyle = ambR; ctx.fillRect(w*0.7, 0, w*0.3, h);
+      }
+    }
+
+    function drawTrack3D() {
+      const w = trackCanvas.width, h = trackCanvas.height; if (!w || !h) return;
+      const ctx = trackCtx, cx = w * 0.5, horizonY = h * 0.26, isSpecial = currentTrackMode === 'special';
+
+      const bg = ctx.createLinearGradient(0, 0, 0, h);
+      bg.addColorStop(0, isSpecial ? '#1A0814' : '#070B18');
+      bg.addColorStop(0.3, isSpecial ? '#290C1C' : '#0F172A');
+      bg.addColorStop(1, '#06080F');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+      const curveShift = isSpecial ? Math.sin(animTime * 1.4) * w * 0.14 : 0;
+      const topX = cx + curveShift, roadTopW = w * 0.16, roadBotW = w * 0.96;
+
+      ctx.beginPath();
+      ctx.moveTo(topX - roadTopW/2, horizonY); ctx.lineTo(topX + roadTopW/2, horizonY);
+      ctx.lineTo(cx + roadBotW/2, h); ctx.lineTo(cx - roadBotW/2, h);
+      ctx.closePath();
+      const rg = ctx.createLinearGradient(0, horizonY, 0, h);
+      rg.addColorStop(0, '#1B2032'); rg.addColorStop(1, '#0D101A');
+      ctx.fillStyle = rg; ctx.fill();
+
+      let dividers = [];
+      if (currentTrackMode === 'oneline') dividers = [{ pos: 0, color: '#FFD60A' }];
+      else if (currentTrackMode === 'exp2') dividers = [{ pos: 0, color: '#FFFFFF' }];
+      else if (currentTrackMode === 'exp3') dividers = [{ pos: -0.33, color: '#FFFFFF' }, { pos: 0.33, color: '#FFFFFF' }];
+
+      const zOff = (animTime * 1.8) % 1;
+      for (let i = 0; i < 12; i++) {
+        const z = (i + (1 - zOff)) / 12, p = z * z;
+        const y = horizonY + p * (h - horizonY), curX = topX + (cx - topX) * p, halfW = (roadTopW/2) + p * ((roadBotW - roadTopW)/2);
+        const nz = Math.min(1, z + 0.045), np = nz * nz;
+        const ny = horizonY + np * (h - horizonY), nX = topX + (cx - topX) * np, nhw = (roadTopW/2) + np * ((roadBotW - roadTopW)/2);
+
+        ctx.strokeStyle = isSpecial ? `rgba(255,30,86,${0.35 + p*0.65})` : `rgba(0,240,255,${0.25 + p*0.65})`;
+        ctx.lineWidth = Math.max(1.5, p * 4 * dpr);
+        ctx.beginPath(); ctx.moveTo(curX - halfW, y); ctx.lineTo(nX - nhw, ny); ctx.moveTo(curX + halfW, y); ctx.lineTo(nX + nhw, ny); ctx.stroke();
+
+        if (i % 2 === 0) {
+          dividers.forEach(d => {
+            ctx.strokeStyle = d.color; ctx.globalAlpha = 0.25 + p * 0.7; ctx.lineWidth = Math.max(1, p * 3.5 * dpr);
+            ctx.beginPath(); ctx.moveTo(curX + halfW*d.pos, y); ctx.lineTo(nX + nhw*d.pos, ny); ctx.stroke(); ctx.globalAlpha = 1;
+          });
+        }
+      }
+      ctx.strokeStyle = isSpecial ? 'rgba(255,30,86,0.35)' : 'rgba(0,240,255,0.28)';
+      ctx.lineWidth = 1 * dpr; ctx.beginPath(); ctx.moveTo(0, horizonY); ctx.lineTo(w, horizonY); ctx.stroke();
+    }
+
+    let lastTs = 0;
+    function loop(ts) {
+      const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016); lastTs = ts;
+      if (activeTab === 'cockpit') { animTime += dt; drawFogCockpit(); drawTrack3D(); }
+      requestAnimationFrame(loop);
+    }
+
+    // =========================================================================
+    // 6. PANEL 02: 163 POINTS FULL WALL
+    // =========================================================================
+    const POINTS_DATA = {
+      12: {
+        color: '#FF1E56', label: '12 分', tag: '红线必背',
+        items: [
+          { id: 'p12-1', icon: '🍺', title: '饮酒驾车', tip: '只要喝酒开车，直接满格 12 分' },
+          { id: 'p12-2', icon: '🔄', title: '高速倒车 / 逆行 / 掉头', tip: '高速三作死；普路逆行只记 3 分' },
+          { id: 'p12-3', icon: '🪪', title: '伪造 / 套用号牌或驾照', tip: '造假/套牌 12 分；遮挡自己牌子是 9 分' },
+          { id: 'p12-4', icon: '🚀', title: '高速超速 50% 以上', tip: '注意看路！普通路超速 50% 是 6 分' },
+          { id: 'p12-5', icon: '💨', title: '轻伤以上/死亡逃逸(未犯罪)', tip: '若构成犯罪则直接终生禁驾' },
+          { id: 'p12-6', icon: '💸', title: '代替他人记分牟利（卖分）', tip: '买分卖分牟取经济利益 = 12 分' }
+        ]
+      },
+      9: {
+        color: '#FF9F0A', label: '9 分', tag: '新规大坑',
+        items: [
+          { id: 'p9-1', icon: '🙈', title: '遮挡 / 污损 / 未挂号牌', tip: '🔥 超高频大坑！老规 12 分已改为 9 分' },
+          { id: 'p9-2', icon: '⚙️', title: '准驾车型不符', tip: '🔥 C2 必记！拿 C2 开手动挡 = 9 分' },
+          { id: 'p9-3', icon: '🅿️', title: '高速 / 快速路违法停车', tip: '停高速车道记 9 分；占应急车道记 6 分' }
+        ]
+      },
+      6: {
+        color: '#FFD60A', label: '6 分', tag: '高频常考',
+        items: [
+          { id: 'p6-1', icon: '🚦', title: '闯红灯', tip: '不按交通信号灯指示通行 = 6 分' },
+          { id: 'p6-2', icon: '🛣️', title: '违法占用应急车道', tip: '高速/快速路占应急车道 = 6 分' },
+          { id: 'p6-3', icon: '⏱️', title: '普路超50% / 高速超20-50%', tip: '口诀：普 50、高 20，统统 6 分' },
+          { id: 'p6-4', icon: '🚫', title: '驾照暂扣期开车 / 轻微伤逃逸', tip: '证被暂扣还偷开，或轻微伤/财损逃逸 = 6 分' }
+        ]
+      },
+      3: {
+        color: '#00F0FF', label: '3 分', tag: '日常高频',
+        items: [
+          { id: 'p3-1', icon: '📱', title: '打手持电话 / 不礼让行人', tip: '人行横道不礼让、不避让校车也是 3 分' },
+          { id: 'p3-2', icon: '🐢', title: '高速龟速 / 乱占道', tip: '高速低于最低时速、不按规定车道行驶 = 3 分' },
+          { id: 'p3-3', icon: '↩️', title: '普路逆行 / 违规超车让行', tip: '普路超速 20%–50% 也是 3 分' },
+          { id: 'p3-4', icon: '🔺', title: '故障不开灯或不摆警示牌', tip: '发生故障/事故停车后未按规定警示 = 3 分' }
+        ]
+      },
+      1: {
+        color: '#00F0A0', label: '1 分', tag: '新规大坑',
+        items: [
+          { id: 'p1-1', icon: '💺', title: '不系安全带', tip: '🔥 大坑！新规取消 2 分，无论哪条路都记 1 分' },
+          { id: 'p1-2', icon: '🚫', title: '违反禁令标志 / 压实线', tip: '🔥 大坑！老规 3 分，163 号令已降为 1 分' },
+          { id: 'p1-3', icon: '🔧', title: '未年检 / 乱用灯光 / 违规会车倒车', tip: '🔥 大坑！未年检改 1 分；普路违规倒车掉头 1 分' }
+        ]
+      }
+    };
+
+    let activeScore = 12;
+    let masteredPoints = new Set();
+    function selectScore(s) { playTone(460 + (12 - s) * 20, 0.07); activeScore = s; renderPointsWall(); }
+    function togglePointGotIt(id) { playTone(640, 0.07); masteredPoints.has(id) ? masteredPoints.delete(id) : masteredPoints.add(id); renderPointsWall(); }
+
+    function renderPointsWall() {
+      const buckets = [12, 9, 6, 3, 1];
+      document.getElementById('scoreBuckets').innerHTML = buckets.map(s => {
+        const d = POINTS_DATA[s], isAct = s === activeScore;
+        return `
+          <button onclick="selectScore(${s})" class="score-btn ${isAct ? 'active' : ''}"
+            style="${isAct ? `background:${d.color}28;border-color:${d.color};box-shadow:0 0 22px ${d.color}45;` : ''}">
+            <div class="mono" style="font-weight:900;font-size:18px;color:${d.color};">${d.label}</div>
+            <div style="font-size:12px;color:#CBD5E1;font-weight:700;margin-top:2px;">${d.tag}</div>
+          </button>`;
+      }).join('');
+
+      const total = buckets.reduce((a, s) => a + POINTS_DATA[s].items.length, 0);
+      document.getElementById('pointsMasteredText').textContent = `已记住 ${masteredPoints.size} / ${total}`;
+
+      const cur = POINTS_DATA[activeScore];
+      document.getElementById('pointsGrid').innerHTML = cur.items.map(item => {
+        const got = masteredPoints.has(item.id);
+        return `
+          <div onclick="togglePointGotIt('${item.id}')" onmousemove="tiltMove(event,this)" onmouseleave="tiltReset(this)"
+            class="tilt-card fh-panel ${got ? 'got-it' : ''}"
+            style="cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:12px;border-top:3px solid ${cur.color};box-shadow:0 16px 34px rgba(0,0,0,0.6),0 8px 22px -12px ${cur.color}55;">
+            <div class="depth-pop" style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span style="font-size:28px;">${item.icon}</span>
+                <div>
+                  <div style="font-size:15px;font-weight:900;color:#fff;">${item.title}</div>
+                  <span class="mono secret-val" onclick="event.stopPropagation();revealSelf(this)"
+                    style="display:inline-block;margin-top:4px;font-size:12px;font-weight:900;padding:2px 8px;border-radius:6px;background:${cur.color}28;color:${cur.color};">记 ${activeScore} 分</span>
+                </div>
+              </div>
+              <span style="font-size:12px;font-weight:700;padding:4px 8px;border-radius:6px;white-space:nowrap;${got ? 'background:rgba(0,240,160,0.2);color:#00F0A0;' : 'background:rgba(255,255,255,0.06);color:#94A3B8;'}">
+                ${got ? '✓ 已记' : '点我划掉'}
+              </span>
+            </div>
+            <p class="depth-pop" style="font-size:12px;color:#CBD5E1;border-top:1px solid rgba(255,255,255,0.1);padding-top:10px;">${item.tip}</p>
+          </div>`;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 7. PANEL 03: LIGHTS & YIELD
+    // =========================================================================
+    const LIGHTS_ITEMS = [
+      { icon: '🌃', scene: '夜间无路灯 / 照明不良', ans: '远光灯', tip: '看不清路才开远光', c: '#00F0FF' },
+      { icon: '🚘', scene: '夜间会车(150m内) / 跟车 / 有路灯', ans: '近光灯', tip: '别晃瞎别人，全用近光', c: '#00F0A0' },
+      { icon: '⚡', scene: '过急弯 / 坡路 / 拱桥 / 斑马线 / 无灯路口', ans: '远近光交替', tip: '闪两下提醒盲区来车与行人', c: '#FFD60A' },
+      { icon: '🏎️', scene: '夜间超越前车', ans: '左转向 + 远近光交替', tip: '打左灯并闪灯提示前车', c: '#FF9F0A' },
+      { icon: '🌫️', scene: '雾天行车', ans: '雾灯 + 双闪', tip: '雾天必开雾灯，能见度低加双闪', c: '#FF5E84' },
+      { icon: '🛑', scene: '路边临停 / 故障难以移动', ans: '示廓灯 + 后位灯 + 双闪', tip: '让后车看到车身轮廓', c: '#FF1E56' },
+      { icon: '⭕', scene: '进环岛 vs 出环岛（超大坑！）', ans: '进不开灯 · 出开右灯', tip: '🔥 进环岛无需打灯，出环岛打右转向灯', c: '#A855F7' }
+    ];
+    const YIELD_ITEMS = [
+      { icon: '➕', scene: '无信号灯十字路口', ans: '让右方来车先行', tip: '口诀：让右！右边来的车先走', c: '#00F0FF' },
+      { icon: '⬆️', scene: '转弯车 vs 直行车', ans: '转弯让直行', tip: '直行路权最大', c: '#00F0A0' },
+      { icon: '↩️', scene: '相对方向：右转 vs 左转', ans: '右转让左转', tip: '右转弯弧度小好等，让左转先走', c: '#FFD60A' },
+      { icon: '🚧', scene: '窄路有障碍物会车', ans: '有障碍方让无障碍方', tip: '若障碍方已驶入而无障碍方未入，则无障碍方让', c: '#FF9F0A' },
+      { icon: '⛰️', scene: '狭窄坡路会车', ans: '下坡让上坡', tip: '上坡起步难；若下坡已至中途上坡未入，则上坡让', c: '#FF5E84' },
+      { icon: '🏔️', scene: '山路临崖会车（超高频坑！）', ans: '靠山体方让临崖方', tip: '🔥 不靠山体（临崖）一侧危险，先让他走！', c: '#FF1E56' }
+    ];
+    function renderLightsAndYield() {
+      const tpl = (it) => `
+        <div onclick="playTone(580,0.07);this.classList.toggle('got-it')" onmousemove="tiltMove(event,this)" onmouseleave="tiltReset(this)"
+          class="tilt-card fh-panel" style="cursor:pointer;border-left:4px solid ${it.c};box-shadow:0 14px 28px rgba(0,0,0,0.55),0 6px 18px -10px ${it.c}55;">
+          <div class="depth-pop" style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">${it.icon}</span>
+            <span style="font-size:13px;font-weight:700;color:#E2E8F0;">${it.scene}</span>
+          </div>
+          <div class="depth-pop secret-val" onclick="event.stopPropagation();revealSelf(this)" style="font-size:17px;font-weight:900;color:${it.c};margin:8px 0 4px;">→ ${it.ans}</div>
+          <div class="depth-pop" style="font-size:12px;color:#94A3B8;">${it.tip}</div>
+        </div>`;
+      document.getElementById('lightsGrid').innerHTML = LIGHTS_ITEMS.map(tpl).join('');
+      document.getElementById('yieldGrid').innerHTML = YIELD_ITEMS.map(tpl).join('');
+    }
+
+    // =========================================================================
+    // 8. PANEL 04: TIMELINE
+    // =========================================================================
+    const TIMELINE_ITEMS = [
+      { k: '假', v: '1 年', d: '考前欺骗/贿赂', c: '#00F0FF' },
+      { k: '吊', v: '2 年', d: '普通依法吊销', c: '#00F0A0' },
+      { k: '撤', v: '3 年', d: '骗领后被撤销', c: '#FFD60A' },
+      { k: '醉', v: '5 年', d: '醉驾普通小车', c: '#FF9F0A' },
+      { k: '逃', v: '终生', d: '逃逸犯罪/酒醉重大事故', c: '#FF1E56', wide: true }
+    ];
+    function renderTimeline() {
+      document.getElementById('timelineCards').innerHTML = TIMELINE_ITEMS.map(it => `
+        <div onclick="playTone(600,0.07);this.classList.toggle('got-it')" onmousemove="tiltMove(event,this)" onmouseleave="tiltReset(this)"
+          class="tilt-card ${it.wide ? 'col-span-full-mobile' : ''}"
+          style="cursor:pointer;border-radius:14px;padding:16px;text-align:center;background:linear-gradient(165deg,${it.c}26 0%,rgba(10,12,20,0.94) 100%);border:1px solid ${it.c}70;box-shadow:0 16px 30px rgba(0,0,0,0.6),0 8px 22px -10px ${it.c}66;">
+          <div class="depth-pop" style="font-size:30px;font-weight:900;color:${it.c};">${it.k}</div>
+          <div class="depth-pop mono secret-val" onclick="event.stopPropagation();revealSelf(this)" style="font-size:20px;font-weight:900;color:#fff;margin:4px 0;">${it.v}</div>
+          <div class="depth-pop" style="font-size:12px;color:#CBD5E1;">${it.d}</div>
+        </div>`).join('');
+    }
+
+    // Boot
+    switchTab('cockpit');
+    setFogLevel(0);
+    setTrackMode('noline');
+    renderPointsWall();
+    renderLightsAndYield();
+    renderTimeline();
+    resizeCanvases();
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
