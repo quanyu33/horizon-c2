@@ -826,14 +826,52 @@
       </div>
 
       <div class="fh-panel" style="border-left:4px solid #FF1E56;">
-        <div class="kicker" style="color:#FF5E84;margin-bottom:10px;">🚦 信号灯 & 铁路道口 & 鸣喇叭铁律</div>
-        <div class="grid-2">
-          <div class="info-row"><span>圆饼红灯 vs 箭头红灯右转（大坑！）</span><strong class="secret-val" style="color:#00F0A0;" onclick="revealSelf(this)">圆饼可右转(不碍他车) · 箭头严禁右转</strong></div>
-          <div class="info-row"><span>黄灯持续闪烁</span><strong class="secret-val" style="color:#FFD60A;" onclick="revealSelf(this)">警示灯：确认安全后谨慎通过</strong></div>
-          <div class="info-row"><span>铁路道口双红灯交替 / 单红灯亮</span><strong class="secret-val" style="color:#FF5E84;" onclick="revealSelf(this)">严禁通行！必须停车等待</strong></div>
+        <div class="kicker" style="color:#FF5E84;margin-bottom:10px;">🚦 信号灯 & 铁路道口实图速记</div>
+        <div class="grid-3">
+          <!-- 圆饼红灯 vs 箭头红灯 -->
+          <div class="info-row" style="flex-direction:column;align-items:stretch;gap:8px;">
+            <svg viewBox="0 0 180 62" style="width:100%;height:62px;background:#11141E;border-radius:8px;border:1px solid rgba(255,255,255,0.1);">
+              <!-- Left: Round Red -->
+              <rect x="16" y="10" width="62" height="28" rx="6" fill="#0B0D14" stroke="#475569" stroke-width="1.5"/>
+              <circle cx="30" cy="24" r="8" fill="#FF1E56"/>
+              <circle cx="47" cy="24" r="6" fill="#334155"/>
+              <circle cx="64" cy="24" r="6" fill="#334155"/>
+              <text x="47" y="54" text-anchor="middle" fill="#00F0A0" font-size="12" font-weight="bold">圆饼红:可右转</text>
+              <!-- Right: Arrow Red -->
+              <rect x="102" y="10" width="62" height="28" rx="6" fill="#0B0D14" stroke="#475569" stroke-width="1.5"/>
+              <path d="M114 24 h14 m-5 -5 l5 5 l-5 5" stroke="#334155" stroke-width="2" fill="none"/>
+              <path d="M138 24 h14 m-5 -5 l5 5 l-5 5" stroke="#FF1E56" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="133" y="54" text-anchor="middle" fill="#FF5E84" font-size="12" font-weight="bold">箭头红:禁右转</text>
+            </svg>
+            <strong class="secret-val" style="color:#00F0A0;font-size:13px;" onclick="revealSelf(this)">圆饼红灯可右转(不碍他车) · 箭头红灯严禁右转</strong>
+          </div>
+
+          <!-- 黄灯持续闪烁 -->
+          <div class="info-row" style="flex-direction:column;align-items:stretch;gap:8px;">
+            <svg viewBox="0 0 180 62" style="width:100%;height:62px;background:#11141E;border-radius:8px;border:1px solid rgba(255,255,255,0.1);">
+              <rect x="58" y="8" width="64" height="30" rx="7" fill="#0B0D14" stroke="#475569" stroke-width="1.5"/>
+              <circle cx="90" cy="23" r="10" fill="#FFD60A" opacity="0.95"/>
+              <circle cx="90" cy="23" r="15" fill="none" stroke="#FFD60A" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <text x="90" y="54" text-anchor="middle" fill="#FFD60A" font-size="12" font-weight="bold">黄灯持续闪烁 = 警示</text>
+            </svg>
+            <strong class="secret-val" style="color:#FFD60A;font-size:13px;" onclick="revealSelf(this)">确认安全后谨慎通过（并非禁止通行）</strong>
+          </div>
+
+          <!-- 铁路道口双红灯 -->
+          <div class="info-row" style="flex-direction:column;align-items:stretch;gap:8px;">
+            <svg viewBox="0 0 180 62" style="width:100%;height:62px;background:#11141E;border-radius:8px;border:1px solid rgba(255,255,255,0.1);">
+              <line x1="90" y1="36" x2="90" y2="58" stroke="#64748B" stroke-width="4"/>
+              <rect x="46" y="10" width="88" height="28" rx="14" fill="#0B0D14" stroke="#475569" stroke-width="1.5"/>
+              <circle cx="70" cy="24" r="9" fill="#FF1E56"/>
+              <circle cx="110" cy="24" r="9" fill="#FF1E56"/>
+              <text x="90" y="54" text-anchor="middle" fill="#FF5E84" font-size="12" font-weight="bold">铁道口双红灯交替</text>
+            </svg>
+            <strong class="secret-val" style="color:#FF5E84;font-size:13px;" onclick="revealSelf(this)">严禁通行！必须停车等待（单红灯亮也禁行）</strong>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:10px;">
           <div class="info-row"><span>前方路口拥堵时遇到绿灯</span><strong class="secret-val" style="color:#00F0FF;" onclick="revealSelf(this)">不得驶入路口，在停止线外等</strong></div>
-          <div class="info-row"><span>遇行人/老人/儿童/牲畜/禁鸣区</span><strong class="secret-val" style="color:#FF9F0A;" onclick="revealSelf(this)">减速避让，绝不连续长鸣喇叭催促</strong></div>
-          <div class="info-row"><span>超车/盲区弯道需要提示时</span><strong class="secret-val" style="color:#00F0A0;" onclick="revealSelf(this)">白天可短鸣喇叭，夜间用远近光交替</strong></div>
+          <div class="info-row"><span>遇行人/老人/儿童/禁鸣区鸣笛</span><strong class="secret-val" style="color:#FF9F0A;" onclick="revealSelf(this)">减速避让，绝不连续长鸣催促</strong></div>
         </div>
       </div>
     </section>
@@ -1477,31 +1515,139 @@
     }
 
     // =========================================================================
-    // 12. PANEL 09: 12 ROAD MARKINGS
+    // 12. PANEL 09: 12 REAL GB 5768.3 ASPHALT ROAD MARKING SVGs
     // =========================================================================
+    const roadWrap = (inner) => `<svg viewBox="0 0 180 76" style="width:100%;height:76px;background:#1B1F2B;border-radius:10px;border:1px solid rgba(255,255,255,0.12);display:block;">${inner}</svg>`;
     const LINES_ITEMS = [
-      { icon: '➖', scene: '白色虚线 vs 白色实线', ans: '同向车道：虚可越 · 实禁压', tip: '白线分同向；实线压线记 1 分', c: '#00F0FF' },
-      { icon: '🟡', scene: '单黄实线 / 双黄实线', ans: '对向车道：严禁跨越/超车/掉头', tip: '黄线分对向，实线就像一堵墙', c: '#FFD60A' },
-      { icon: '🟨', scene: '黄色虚实线', ans: '虚线一侧可越 · 实线一侧禁越', tip: '哪边是虚线，哪边可以掉头/超车', c: '#FF9F0A' },
-      { icon: '🔷', scene: '路面白色菱形图案', ans: '人行横道预告标线', tip: '🔥 超高频！提醒前方就是斑马线，减速', c: '#00F0A0' },
-      { icon: '🔺', scene: '白色 V 形 / 斜纹网格区', ans: '导流线（严禁压线或停车！）', tip: '🔥 大坑！绝对不能在导流线上停车或压过', c: '#FF1E56' },
-      { icon: '🟨', scene: '黄色斜线填充网状线', ans: '禁止停车网状线（可通行）', tip: '拥堵时绝不能停在黄网状线里', c: '#FFD60A' },
-      { icon: '🦈', scene: '车道内侧白色锯齿短斜线', ans: '可变导向车道线', tip: '看上方指示牌决定直行还是左转，不能乱变道', c: '#00F0FF' },
-      { icon: '🌊', scene: '双黄虚线（中心）', ans: '潮汐车道线', tip: '随早晚高峰动态改变行驶方向', c: '#A855F7' },
-      { icon: '📏', scene: '白色粗实线配数字 0m/50m/100m', ans: '高速车距确认标线', tip: '用来目测与前车是否保持安全车距', c: '#00F0A0' },
-      { icon: '〰️', scene: '车道边白色/黄色折线或凸起块', ans: '车行道纵向/横向减速标线', tip: '视觉变窄/震动，提醒减速慢行', c: '#FF9F0A' },
-      { icon: '🟨', scene: '路缘石黄色实线 vs 黄色虚线', ans: '实线禁一切停车 · 虚线禁长停(可临停)', tip: '🔥 超高频对比！虚线允许即停即走上下客', c: '#FF5E84' },
-      { icon: '↩️', scene: '伸入路口内的白色虚线框', ans: '左转弯待转区', tip: '直行绿灯时可提前驶入待转，直行红灯禁入', c: '#00F0FF' }
+      {
+        svg: roadWrap(`
+          <line x1="60" y1="6" x2="60" y2="70" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="10 7"/>
+          <path d="M40 48 Q60 38 78 30" fill="none" stroke="#00F0A0" stroke-width="2" stroke-dasharray="3 2"/>
+          <text x="40" y="20" fill="#00F0A0" font-size="12" font-weight="bold">虚:可越</text>
+          <line x1="128" y1="6" x2="128" y2="70" stroke="#FFFFFF" stroke-width="3.5"/>
+          <text x="136" y="20" fill="#FF5E84" font-size="12" font-weight="bold">实:禁压</text>
+          <text x="142" y="48" fill="#FF1E56" font-size="16" font-weight="bold">✕</text>
+        `),
+        scene: '白色虚线 vs 白色实线', ans: '同向车道：虚可越 · 实禁压', tip: '白线分同向；实线压线记 1 分', c: '#00F0FF'
+      },
+      {
+        svg: roadWrap(`
+          <line x1="86" y1="6" x2="86" y2="70" stroke="#FFD60A" stroke-width="3.5"/>
+          <line x1="94" y1="6" x2="94" y2="70" stroke="#FFD60A" stroke-width="3.5"/>
+          <text x="42" y="44" fill="#94A3B8" font-size="18" font-weight="bold">↓</text>
+          <text x="128" y="44" fill="#94A3B8" font-size="18" font-weight="bold">↑</text>
+        `),
+        scene: '单黄实线 / 双黄实线', ans: '对向车道：严禁跨越/超车/掉头', tip: '黄线分对向，实线就像一堵墙', c: '#FFD60A'
+      },
+      {
+        svg: roadWrap(`
+          <line x1="85" y1="6" x2="85" y2="70" stroke="#FFD60A" stroke-width="3.5"/>
+          <line x1="95" y1="6" x2="95" y2="70" stroke="#FFD60A" stroke-width="3.5" stroke-dasharray="10 7"/>
+          <path d="M126 52 Q95 36 62 24" fill="none" stroke="#00F0A0" stroke-width="2.2"/>
+          <text x="114" y="22" fill="#00F0A0" font-size="12" font-weight="bold">虚侧可越</text>
+          <text x="16" y="58" fill="#FF5E84" font-size="12" font-weight="bold">实侧禁越</text>
+        `),
+        scene: '黄色虚实线', ans: '虚线一侧可越 · 实线一侧禁越', tip: '哪边是虚线，哪边可以掉头/超车', c: '#FF9F0A'
+      },
+      {
+        svg: roadWrap(`
+          <line x1="20" y1="14" x2="160" y2="14" stroke="#FFFFFF" stroke-width="8" stroke-dasharray="10 8"/>
+          <polygon points="90,26 104,42 90,58 76,42" fill="none" stroke="#FFFFFF" stroke-width="2.8"/>
+          <polygon points="48,30 58,42 48,54 38,42" fill="none" stroke="#FFFFFF" stroke-width="2.2" opacity="0.65"/>
+          <polygon points="132,30 142,42 132,54 122,42" fill="none" stroke="#FFFFFF" stroke-width="2.2" opacity="0.65"/>
+        `),
+        scene: '路面白色菱形图案', ans: '人行横道预告标线', tip: '🔥 超高频！提醒前方就是斑马线，减速', c: '#00F0A0'
+      },
+      {
+        svg: roadWrap(`
+          <polygon points="90,10 142,68 38,68" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+          <line x1="80" y1="24" x2="100" y2="24" stroke="#FFFFFF" stroke-width="2.5"/>
+          <line x1="68" y1="38" x2="112" y2="38" stroke="#FFFFFF" stroke-width="2.5"/>
+          <line x1="56" y1="52" x2="124" y2="52" stroke="#FFFFFF" stroke-width="2.5"/>
+          <line x1="46" y1="64" x2="134" y2="64" stroke="#FFFFFF" stroke-width="2.5"/>
+          <text x="148" y="24" fill="#FF5E84" font-size="12" font-weight="bold">禁压</text>
+        `),
+        scene: '白色 V 形斜纹网格区', ans: '导流线（严禁压线或停车！）', tip: '🔥 大坑！绝对不能在导流线上停车或压过', c: '#FF1E56'
+      },
+      {
+        svg: roadWrap(`
+          <rect x="26" y="12" width="128" height="52" fill="none" stroke="#FFD60A" stroke-width="2.5"/>
+          <path d="M26 38 L52 12 M26 64 L78 12 M52 64 L104 12 M78 64 L130 12 M104 64 L154 14 M130 64 L154 40" stroke="#FFD60A" stroke-width="1.8"/>
+          <path d="M154 38 L128 12 M154 64 L102 12 M128 64 L76 12 M102 64 L50 12 M76 64 L26 14 M50 64 L26 40" stroke="#FFD60A" stroke-width="1.8"/>
+        `),
+        scene: '黄色斜线填充网状线', ans: '禁止停车网状线（可通行）', tip: '拥堵时绝不能停在黄网状线里', c: '#FFD60A'
+      },
+      {
+        svg: roadWrap(`
+          <line x1="52" y1="6" x2="52" y2="70" stroke="#FFFFFF" stroke-width="3"/>
+          <line x1="128" y1="6" x2="128" y2="70" stroke="#FFFFFF" stroke-width="3"/>
+          <path d="M52 14 L64 20 M52 26 L64 32 M52 38 L64 44 M52 50 L64 56 M52 62 L64 68" stroke="#FFFFFF" stroke-width="2.5"/>
+          <path d="M128 14 L116 20 M128 26 L116 32 M128 38 L116 44 M128 50 L116 56 M128 62 L116 68" stroke="#FFFFFF" stroke-width="2.5"/>
+          <text x="90" y="45" text-anchor="middle" fill="#00F0FF" font-size="14" font-weight="bold">↑ / ↰</text>
+        `),
+        scene: '车道内侧白色锯齿短斜线', ans: '可变导向车道线', tip: '看上方指示牌决定直行还是左转，不能乱变道', c: '#00F0FF'
+      },
+      {
+        svg: roadWrap(`
+          <line x1="85" y1="6" x2="85" y2="70" stroke="#FFD60A" stroke-width="3.5" stroke-dasharray="10 7"/>
+          <line x1="95" y1="6" x2="95" y2="70" stroke="#FFD60A" stroke-width="3.5" stroke-dasharray="10 7"/>
+          <text x="44" y="44" fill="#A855F7" font-size="14" font-weight="bold">早↑</text>
+          <text x="116" y="44" fill="#A855F7" font-size="14" font-weight="bold">晚↓</text>
+        `),
+        scene: '双黄虚线（中心）', ans: '潮汐车道线', tip: '随早晚高峰动态改变行驶方向', c: '#A855F7'
+      },
+      {
+        svg: roadWrap(`
+          <line x1="28" y1="16" x2="112" y2="16" stroke="#FFFFFF" stroke-width="5"/>
+          <line x1="28" y1="38" x2="112" y2="38" stroke="#FFFFFF" stroke-width="5"/>
+          <line x1="28" y1="60" x2="112" y2="60" stroke="#FFFFFF" stroke-width="5"/>
+          <text x="122" y="21" fill="#00F0A0" font-size="12" font-weight="bold">100m</text>
+          <text x="122" y="43" fill="#00F0A0" font-size="12" font-weight="bold">50m</text>
+          <text x="122" y="65" fill="#00F0A0" font-size="12" font-weight="bold">0m</text>
+        `),
+        scene: '白色粗横线配 0m/50m/100m', ans: '高速车距确认标线', tip: '用来目测与前车是否保持安全车距', c: '#00F0A0'
+      },
+      {
+        svg: roadWrap(`
+          <line x1="34" y1="6" x2="34" y2="70" stroke="#FFFFFF" stroke-width="2"/>
+          <line x1="146" y1="6" x2="146" y2="70" stroke="#FFFFFF" stroke-width="2"/>
+          <polygon points="44,12 52,20 44,28 36,20" fill="#FFFFFF"/>
+          <polygon points="44,32 52,40 44,48 36,40" fill="#FFFFFF"/>
+          <polygon points="44,52 52,60 44,68 36,60" fill="#FFFFFF"/>
+          <polygon points="136,12 144,20 136,28 128,20" fill="#FFFFFF"/>
+          <polygon points="136,32 144,40 136,48 128,40" fill="#FFFFFF"/>
+          <polygon points="136,52 144,60 136,68 128,60" fill="#FFFFFF"/>
+          <text x="90" y="44" text-anchor="middle" fill="#FF9F0A" font-size="12" font-weight="bold">视觉变窄·减速</text>
+        `),
+        scene: '车道两侧白色菱形块（纵向）', ans: '车行道纵向减速标线', tip: '视觉变窄提醒减速慢行（横向粗条为横向减速标线）', c: '#FF9F0A'
+      },
+      {
+        svg: roadWrap(`
+          <line x1="18" y1="22" x2="162" y2="22" stroke="#FFD60A" stroke-width="6"/>
+          <text x="90" y="15" text-anchor="middle" fill="#FF5E84" font-size="12" font-weight="bold">黄实线:禁一切停车</text>
+          <line x1="18" y1="58" x2="162" y2="58" stroke="#FFD60A" stroke-width="6" stroke-dasharray="14 10"/>
+          <text x="90" y="50" text-anchor="middle" fill="#00F0A0" font-size="12" font-weight="bold">黄虚线:可临停上下客</text>
+        `),
+        scene: '路缘石黄色实线 vs 黄色虚线', ans: '实线禁一切停车 · 虚线禁长停(可临停)', tip: '🔥 超高频对比！虚线允许即停即走上下客', c: '#FF5E84'
+      },
+      {
+        svg: roadWrap(`
+          <line x1="16" y1="58" x2="164" y2="58" stroke="#FFFFFF" stroke-width="3"/>
+          <path d="M72 58 Q70 30 46 18" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="6 5"/>
+          <path d="M110 58 Q106 24 72 10" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="6 5"/>
+          <path d="M90 50 Q88 34 72 26" fill="none" stroke="#00F0FF" stroke-width="2.5"/>
+          <path d="M78 22 L70 26 L77 32" fill="none" stroke="#00F0FF" stroke-width="2.5"/>
+        `),
+        scene: '伸入路口内的白色虚线框', ans: '左转弯待转区', tip: '直行绿灯时可提前驶入待转，直行红灯禁入', c: '#00F0FF'
+      }
     ];
     function renderLinesModule() {
       document.getElementById('linesGrid').innerHTML = LINES_ITEMS.map(it => `
         <div onclick="playTone(580,0.07);this.classList.toggle('got-it')" onmousemove="tiltMove(event,this)" onmouseleave="tiltReset(this)"
           class="tilt-card fh-panel" style="cursor:pointer;border-left:4px solid ${it.c};box-shadow:0 14px 28px rgba(0,0,0,0.55),0 6px 18px -10px ${it.c}55;">
-          <div class="depth-pop" style="display:flex;align-items:center;gap:8px;">
-            <span style="font-size:20px;">${it.icon}</span>
-            <span style="font-size:13px;font-weight:800;color:#fff;">${it.scene}</span>
-          </div>
-          <div class="depth-pop secret-val" onclick="event.stopPropagation();revealSelf(this)" style="font-size:15px;font-weight:900;color:${it.c};margin:8px 0 4px;">→ ${it.ans}</div>
+          <div class="depth-pop" style="margin-bottom:10px;">${it.svg}</div>
+          <div class="depth-pop" style="font-size:13px;font-weight:800;color:#fff;">${it.scene}</div>
+          <div class="depth-pop secret-val" onclick="event.stopPropagation();revealSelf(this)" style="font-size:15px;font-weight:900;color:${it.c};margin:6px 0 4px;">→ ${it.ans}</div>
           <div class="depth-pop" style="font-size:12px;color:#94A3B8;">${it.tip}</div>
         </div>`).join('');
     }
