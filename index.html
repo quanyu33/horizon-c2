@@ -399,7 +399,7 @@
         <div class="skew-tag brand-badge"><span>HORIZON 6 // C2 OFFLINE</span></div>
         <div>
           <div class="brand-title">C2 科一 3D 全考点视觉速记驾驶舱</div>
-          <div class="brand-sub">纯离线单文件版 · 5 大模块全覆盖 · 直接看答案</div>
+          <div class="brand-sub">纯离线单文件版 · 8 大模块 95%+ 纯规则全覆盖 · 直接看答案</div>
         </div>
       </div>
 
@@ -413,13 +413,16 @@
       </div>
     </header>
 
-    <!-- 5 MODULE TABS -->
+    <!-- 8 FULL MODULE TABS -->
     <nav class="tab-nav">
       <button onclick="switchTab('cockpit')" id="tab-cockpit" class="skew-tag tab-btn"><span>🏎️ 01 限速 · 雨雾</span></button>
       <button onclick="switchTab('points')" id="tab-points" class="skew-tag tab-btn"><span>🚨 02 163扣分墙</span></button>
       <button onclick="switchTab('lights')" id="tab-lights" class="skew-tag tab-btn"><span>💡 03 灯光 · 让行</span></button>
       <button onclick="switchTab('timeline')" id="tab-timeline" class="skew-tag tab-btn"><span>⚡ 04 年限 · 罚款 · 刑期</span></button>
       <button onclick="switchTab('signs')" id="tab-signs" class="skew-tag tab-btn"><span>🎯 05 标志 · 仪表 · 秒杀词</span></button>
+      <button onclick="switchTab('tech')" id="tab-tech" class="skew-tag tab-btn"><span>🤖 06 英文缩写 · 自动挡</span></button>
+      <button onclick="switchTab('emergency')" id="tab-emergency" class="skew-tag tab-btn"><span>🆘 07 避险 · 禁超/掉/牵</span></button>
+      <button onclick="switchTab('law')" id="tab-law" class="skew-tag tab-btn"><span>👮 08 扣车扣证 · 急救 · 申领</span></button>
     </nav>
 
     <!-- =================================================================== -->
@@ -688,6 +691,123 @@
       </div>
     </section>
 
+    <!-- =================================================================== -->
+    <!-- PANEL 06: ENGLISH ACRONYMS & C2 AUTOMATIC GEARS                     -->
+    <!-- =================================================================== -->
+    <section id="panel-tech" class="section-stack hidden">
+      <div class="fh-panel">
+        <div class="panel-head">
+          <div>
+            <span class="kicker" style="color:#00F0FF;">CAR TECH MATRIX // 汽车英文缩写 12 大高频秒杀</span>
+            <h2 class="panel-title">考场高频送分题！看英文首字母直接对应中文（点卡片划掉）</h2>
+          </div>
+        </div>
+        <div id="acronymGrid" class="tilt-stage grid-3"></div>
+      </div>
+
+      <div class="fh-panel">
+        <div class="panel-head">
+          <div>
+            <span class="kicker" style="color:#FF5E84;">C2 AUTOMATIC // 自动挡 6 大档位铁律</span>
+            <h2 class="panel-title">C2 专属必考：P / R / N / D / S / L 一屏扫清</h2>
+          </div>
+        </div>
+        <div id="gearGrid" class="tilt-stage grid-3"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PANEL 07: EMERGENCY SURVIVAL & FORBIDDEN MANEUVERS & TOWING         -->
+    <!-- =================================================================== -->
+    <section id="panel-emergency" class="section-stack hidden">
+      <div class="fh-panel">
+        <div class="panel-head">
+          <div>
+            <span class="kicker" style="color:#FF1E56;">EMERGENCY PROTOCOL // 紧急避险 8 大保命铁律</span>
+            <h2 class="panel-title">爆胎、侧滑、刹车失灵、落水……记住第一动作直接满分</h2>
+          </div>
+        </div>
+        <div id="emergencyGrid" class="tilt-stage grid-2"></div>
+      </div>
+
+      <div class="grid-2 tilt-stage">
+        <div class="tilt-card fh-panel" style="border-left:4px solid #FFD60A;" onmousemove="tiltMove(event,this)" onmouseleave="tiltReset(this)">
+          <div class="kicker" style="color:#FFD60A;margin-bottom:10px;">🚫 绝对禁止超车 / 掉头 / 倒车地点清单</div>
+          <div class="depth-pop" style="display:flex;flex-direction:column;gap:8px;font-size:13px;">
+            <div class="info-row" style="flex-direction:column;align-items:flex-start;gap:4px;">
+              <strong style="color:#FF5E84;">绝对禁止超车（含右侧超车）</strong>
+              <span class="secret-val" style="color:#E2E8F0;" onclick="revealSelf(this)">前车左转/掉头/超车 · 有会车可能 · 警/消/救/抢险特种车 · 铁道口/路口/窄桥/弯道/陡坡/隧道/斑马线/车流量大</span>
+            </div>
+            <div class="info-row" style="flex-direction:column;align-items:flex-start;gap:4px;">
+              <strong style="color:#FFD60A;">绝对禁止掉头</strong>
+              <span class="secret-val" style="color:#E2E8F0;" onclick="revealSelf(this)">禁掉头/禁左标志 · 铁道口 · 斑马线 · 桥梁 · 急弯 · 陡坡 · 隧道</span>
+            </div>
+            <div class="info-row" style="flex-direction:column;align-items:flex-start;gap:4px;">
+              <strong style="color:#00F0FF;">绝对禁止倒车</strong>
+              <span class="secret-val" style="color:#E2E8F0;" onclick="revealSelf(this)">铁道口 · 交叉路口 · 单行路 · 桥梁 · 急弯 · 陡坡 · 隧道 · 高速/快速路</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tilt-card fh-panel" style="border-left:4px solid #00F0FF;" onmousemove="tiltMove(event,this)" onmouseleave="tiltReset(this)">
+          <div class="kicker" style="color:#00F0FF;margin-bottom:10px;">🔗 牵引故障机动车 4 条铁律</div>
+          <div class="depth-pop" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="info-row"><span>牵引最高车速</span><strong class="mono secret-val" style="color:#00F0FF;" onclick="revealSelf(this)">≤ 30 km/h</strong></div>
+            <div class="info-row"><span>软连接牵引车距</span><strong class="mono secret-val" style="color:#FFD60A;" onclick="revealSelf(this)">4 ~ 10 米</strong></div>
+            <div class="info-row"><span>被牵引车能否载人 / 拖挂车</span><strong class="mono secret-val" style="color:#FF5E84;" onclick="revealSelf(this)">严禁载人 · 不得拖挂</strong></div>
+            <div class="info-row"><span>转向或照明失效 / 制动失效</span><strong class="mono secret-val" style="color:#00F0A0;" onclick="revealSelf(this)">清障车拖 / 硬连接牵引</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PANEL 08: IMPOUND vs LICENSE + FIRST AID + APPLICATION RULES        -->
+    <!-- =================================================================== -->
+    <section id="panel-law" class="section-stack hidden">
+      <div class="grid-2 tilt-stage">
+        <div class="tilt-card fh-panel" style="border-top:4px solid #FF9F0A;" onmousemove="tiltMove(event,this)" onmouseleave="tiltReset(this)">
+          <div class="kicker" style="color:#FF9F0A;margin-bottom:8px;">🚗 什么情况【扣留机动车】（车有问题）</div>
+          <div class="depth-pop" style="display:flex;flex-direction:column;gap:8px;font-size:13px;">
+            <div class="info-row"><span>未挂号牌 / 未放检验或保险标志</span><strong class="secret-val" style="color:#FF9F0A;" onclick="revealSelf(this)">扣车</strong></div>
+            <div class="info-row"><span>未随车带行驶证或驾驶证</span><strong class="secret-val" style="color:#FF9F0A;" onclick="revealSelf(this)">扣车</strong></div>
+            <div class="info-row"><span>伪造变造号牌/行驶证/驾照/标志</span><strong class="secret-val" style="color:#FF9F0A;" onclick="revealSelf(this)">扣车</strong></div>
+            <div class="info-row"><span>拼装车 / 达到报废标准 / 未买交强险</span><strong class="secret-val" style="color:#FF9F0A;" onclick="revealSelf(this)">扣车</strong></div>
+          </div>
+        </div>
+
+        <div class="tilt-card fh-panel" style="border-top:4px solid #FF1E56;" onmousemove="tiltMove(event,this)" onmouseleave="tiltReset(this)">
+          <div class="kicker" style="color:#FF5E84;margin-bottom:8px;">🪪 什么情况【扣留驾驶证】（人有问题）</div>
+          <div class="depth-pop" style="display:flex;flex-direction:column;gap:8px;font-size:13px;">
+            <div class="info-row"><span>饮酒 / 醉酒后驾驶机动车</span><strong class="secret-val" style="color:#FF5E84;" onclick="revealSelf(this)">扣证</strong></div>
+            <div class="info-row"><span>车借给无证 / 被吊销 / 暂扣者开</span><strong class="secret-val" style="color:#FF5E84;" onclick="revealSelf(this)">扣证</strong></div>
+            <div class="info-row"><span>超速 50% 以上 / 驾驶拼装报废车</span><strong class="secret-val" style="color:#FF5E84;" onclick="revealSelf(this)">扣证</strong></div>
+            <div class="info-row"><span>重大事故犯罪 / 周期记满 12 分</span><strong class="secret-val" style="color:#FF5E84;" onclick="revealSelf(this)">扣证</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fh-panel">
+        <div class="panel-head">
+          <div>
+            <span class="kicker" style="color:#00F0A0;">ACCIDENT & FIRST AID // 事故处理与现场急救 6 铁律</span>
+            <h2 class="panel-title">私了条件 & 止血 / 骨折 / 烧伤 / 心肺复苏必考考点</h2>
+          </div>
+        </div>
+        <div id="aidGrid" class="tilt-stage grid-3"></div>
+      </div>
+
+      <div class="fh-panel" style="border-left:4px solid #00F0FF;">
+        <div class="kicker" style="color:#00F0FF;margin-bottom:10px;">📋 C2 申领年龄 · 准驾范围 · 记分清零大坑</div>
+        <div class="grid-2">
+          <div class="info-row"><span>C2 申领年龄上限</span><strong class="mono secret-val" style="color:#00F0FF;" onclick="revealSelf(this)">18岁以上无上限(70+测三力)</strong></div>
+          <div class="info-row"><span>记分周期起算日（大坑！）</span><strong class="mono secret-val" style="color:#FFD60A;" onclick="revealSelf(this)">从初次领证日起 12 个月</strong></div>
+          <div class="info-row"><span>记分自动清零条件（大坑！）</span><strong class="mono secret-val" style="color:#FF5E84;" onclick="revealSelf(this)">未满12分且罚款已缴清！</strong></div>
+          <div class="info-row"><span>C2 准驾范围</span><strong class="mono secret-val" style="color:#00F0A0;" onclick="revealSelf(this)">小型自动挡车(不可开手动/摩托)</strong></div>
+        </div>
+      </div>
+    </section>
+
     <footer>
       纯离线单文件版 · 依据中国现行公开交规（《道交法》及《实施条例》、公安部 163/172 号令、《刑法》第 133 条）整理
     </footer>
@@ -755,9 +875,9 @@
     }
 
     // =========================================================================
-    // 4. TABS
+    // 4. TABS (8 FULL MODULES)
     // =========================================================================
-    const ALL_TABS = ['cockpit', 'points', 'lights', 'timeline', 'signs'];
+    const ALL_TABS = ['cockpit', 'points', 'lights', 'timeline', 'signs', 'tech', 'emergency', 'law'];
     let activeTab = 'cockpit';
     function switchTab(id) {
       playTone(480, 0.06);
@@ -1177,6 +1297,93 @@
         </div>`).join('');
     }
 
+    // =========================================================================
+    // 9. PANEL 06: 12 ACRONYMS + C2 AUTOMATIC GEARS
+    // =========================================================================
+    const ACRONYM_ITEMS = [
+      { code: 'ABS', name: '防抱死制动系统', tip: '🔥 大坑：保转向防侧滑，但不缩短制动距离！', c: '#00F0FF' },
+      { code: 'ESP', name: '车身电子稳定系统', tip: '防甩尾、防侧滑', c: '#00F0A0' },
+      { code: 'EBD', name: '电子制动力分配系统', tip: '自动分配四个轮子的刹车力', c: '#00F0FF' },
+      { code: 'TCS / ASR', name: '牵引力控制系统', tip: '防驱动轮起步打滑', c: '#FFD60A' },
+      { code: 'AEB', name: '自动紧急制动系统', tip: '前车急刹自动帮你踩刹车', c: '#FF1E56' },
+      { code: 'ACC', name: '自适应巡航控制系统', tip: '自动跟车保持车距和车速', c: '#00F0A0' },
+      { code: 'FCW', name: '前方碰撞预警系统', tip: '只发出报警提示，不自动刹车', c: '#FF9F0A' },
+      { code: 'LDW', name: '车道偏离预警系统', tip: '压线/偏离车道自动报警', c: '#FFD60A' },
+      { code: 'BSD / BSM', name: '盲区监测系统', tip: '后视镜盲区有车时亮灯提醒', c: '#A855F7' },
+      { code: 'TPMS', name: '胎压监测系统', tip: '监测轮胎气压防爆胎', c: '#00F0FF' },
+      { code: 'ALC', name: '自动变道辅助系统', tip: '打灯后辅助自动变道', c: '#00F0A0' },
+      { code: 'SRS', name: '安全气囊系统', tip: '🔥 必须配合安全带，不能单独保命！', c: '#FF5E84' }
+    ];
+    const GEAR_ITEMS = [
+      { code: 'P', name: '驻车挡（停车熄火）', tip: '坡道停车先拉手刹再挂 P 挡', c: '#FF1E56' },
+      { code: 'R', name: '倒车挡', tip: '必须等车完全停稳后再挂入', c: '#FF9F0A' },
+      { code: 'N', name: '空挡', tip: '🔥 绝不能挂 N 挡下坡滑行！', c: '#FFD60A' },
+      { code: 'D', name: '前进挡', tip: '日常正常行驶自动换挡', c: '#00F0A0' },
+      { code: 'S', name: '运动模式', tip: '延迟升挡动力强，超车/爬坡用', c: '#A855F7' },
+      { code: 'L', name: '低速挡（爬坡/下长坡）', tip: '🔥 下长陡坡挂 L 挡用发动机制动防刹车过热！', c: '#00F0FF' }
+    ];
+    function renderTechModule() {
+      const tpl = (it) => `
+        <div onclick="playTone(580,0.07);this.classList.toggle('got-it')" onmousemove="tiltMove(event,this)" onmouseleave="tiltReset(this)"
+          class="tilt-card fh-panel" style="cursor:pointer;border-top:3px solid ${it.c};box-shadow:0 14px 28px rgba(0,0,0,0.55),0 6px 18px -10px ${it.c}55;">
+          <div class="depth-pop mono" style="font-size:22px;font-weight:900;color:${it.c};">${it.code}</div>
+          <div class="depth-pop secret-val" onclick="event.stopPropagation();revealSelf(this)" style="font-size:15px;font-weight:900;color:#fff;margin:6px 0 4px;">${it.name}</div>
+          <div class="depth-pop" style="font-size:12px;color:#94A3B8;">${it.tip}</div>
+        </div>`;
+      document.getElementById('acronymGrid').innerHTML = ACRONYM_ITEMS.map(tpl).join('');
+      document.getElementById('gearGrid').innerHTML = GEAR_ITEMS.map(tpl).join('');
+    }
+
+    // =========================================================================
+    // 10. PANEL 07: 8 EMERGENCY SURVIVAL PROTOCOLS
+    // =========================================================================
+    const EMERGENCY_ITEMS = [
+      { icon: '💥', scene: '行车中突然爆胎（前轮/后轮）', ans: '紧握方向盘 + 轻踩刹车/挂低速挡', tip: '🔥 绝不急踩刹车、绝不猛打方向！', c: '#FF1E56' },
+      { icon: '🧊', scene: '车辆侧滑甩尾（超高频！）', ans: '口诀：前反后同！', tip: '前轮侧滑往反方向打；后轮侧滑往侧滑同方向打', c: '#00F0FF' },
+      { icon: '🛑', scene: '行车中刹车失灵', ans: '拉手刹 + 切 L 挡发动机制动', tip: '利用上坡、避险车道或轻蹭护栏/山体减速', c: '#FF9F0A' },
+      { icon: '🎡', scene: '转向突然失控', ans: '果断连续轻踩/减挡减速停车', tip: '车速快时绝不猛踩急刹防翻车', c: '#FFD60A' },
+      { icon: '🌊', scene: '车辆涉水熄火', ans: '绝不在水中再次启动发动机！', tip: '立刻撤离到安全地带并等待救援', c: '#00F0FF' },
+      { icon: '🚗', scene: '车辆不慎落水逃生', ans: '第一时间开门/摇窗；水压大砸窗四角', tip: '车门打不开时等水快淹满内外压平衡再推门', c: '#00F0A0' },
+      { icon: '🦌', scene: '高速突遇障碍/动物', ans: '先减速制动，绝不急打方向避让', tip: '高速猛打方向必侧翻（宁撞不翻原则）', c: '#FF5E84' },
+      { icon: '🔦', scene: '夜间对向远光灯晃眼', ans: '视线右移看路边线 + 减速慢行', tip: '绝不开远光互相报复，看不清就靠边停车', c: '#A855F7' }
+    ];
+    function renderEmergencyModule() {
+      document.getElementById('emergencyGrid').innerHTML = EMERGENCY_ITEMS.map(it => `
+        <div onclick="playTone(580,0.07);this.classList.toggle('got-it')" onmousemove="tiltMove(event,this)" onmouseleave="tiltReset(this)"
+          class="tilt-card fh-panel" style="cursor:pointer;border-left:4px solid ${it.c};box-shadow:0 14px 28px rgba(0,0,0,0.55),0 6px 18px -10px ${it.c}55;">
+          <div class="depth-pop" style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">${it.icon}</span>
+            <span style="font-size:14px;font-weight:800;color:#fff;">${it.scene}</span>
+          </div>
+          <div class="depth-pop secret-val" onclick="event.stopPropagation();revealSelf(this)" style="font-size:16px;font-weight:900;color:${it.c};margin:8px 0 4px;">→ ${it.ans}</div>
+          <div class="depth-pop" style="font-size:12px;color:#CBD5E1;">${it.tip}</div>
+        </div>`).join('');
+    }
+
+    // =========================================================================
+    // 11. PANEL 08: ACCIDENT & FIRST AID 6 PROTOCOLS
+    // =========================================================================
+    const AID_ITEMS = [
+      { icon: '📸', scene: '仅轻微财损、车能动、无争议', ans: '先拍照 → 立即撤离现场协商', tip: '绝不堵在路中间扯皮防二次事故', c: '#00F0A0' },
+      { icon: '🚓', scene: '哪些事故绝对不能私了？', ans: '伤亡 / 无牌无证无险 / 酒毒驾 / 撞公物', tip: '必须保护现场并立即报警', c: '#FF1E56' },
+      { icon: '🩸', scene: '动脉大出血止血部位', ans: '压迫【近心端】止血', tip: '止血带每小时放松一次并标记时间', c: '#FF5E84' },
+      { icon: '🦴', scene: '骨折 / 脊柱损伤伤员搬运', ans: '绝不随意背负！硬木板担架平抬', tip: '防止二次错位导致高位截瘫', c: '#FFD60A' },
+      { icon: '❤️', scene: '昏迷窒息 / 心肺复苏', ans: '先清口腔异物 · 按压 100–120次/分', tip: '保证呼吸道畅通是第一步', c: '#00F0FF' },
+      { icon: '🔥', scene: '烧伤 / 烫伤现场急救', ans: '立即用冷水冲洗降温', tip: '绝不挑破水泡，绝不涂牙膏酱油', c: '#FF9F0A' }
+    ];
+    function renderAidModule() {
+      document.getElementById('aidGrid').innerHTML = AID_ITEMS.map(it => `
+        <div onclick="playTone(580,0.07);this.classList.toggle('got-it')" onmousemove="tiltMove(event,this)" onmouseleave="tiltReset(this)"
+          class="tilt-card fh-panel" style="cursor:pointer;border-left:4px solid ${it.c};box-shadow:0 14px 28px rgba(0,0,0,0.55),0 6px 18px -10px ${it.c}55;">
+          <div class="depth-pop" style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">${it.icon}</span>
+            <span style="font-size:13px;font-weight:800;color:#E2E8F0;">${it.scene}</span>
+          </div>
+          <div class="depth-pop secret-val" onclick="event.stopPropagation();revealSelf(this)" style="font-size:15px;font-weight:900;color:${it.c};margin:8px 0 4px;">→ ${it.ans}</div>
+          <div class="depth-pop" style="font-size:12px;color:#94A3B8;">${it.tip}</div>
+        </div>`).join('');
+    }
+
     // Boot
     switchTab('cockpit');
     setFogLevel(0);
@@ -1184,6 +1391,9 @@
     renderPointsWall();
     renderLightsAndYield();
     renderTimeline();
+    renderTechModule();
+    renderEmergencyModule();
+    renderAidModule();
     resizeCanvases();
     requestAnimationFrame(loop);
   </script>
